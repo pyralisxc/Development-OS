@@ -229,7 +229,7 @@ export async function runProductive(provider: string, scenarioId?: string): Prom
       model: process.env.DEVOS_OPENAI_MODEL ?? null,
       usage: result.usage,
       responseText: result.text,
-      note: 'Output usefulness and Development OS compliance must be reviewed/scored independently before promotion.',
+      note: 'Output usefulness and Goby by Pyralis compliance must be reviewed/scored independently before promotion.',
     }, null, 2));
   }
 

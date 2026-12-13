@@ -5,8 +5,9 @@ import { repoRoot, skillsRoot } from './harness/paths.js';
 import { loadActivationScenarios, loadBehaviorScenarios, loadDevelopmentScenarios, loadHostScenarios, loadProductiveScenarios, loadTrajectoryScenarios } from './harness/scenarios.js';
 import { packageVersion } from './version.js';
 
-const REQUIRED_SKILLS = ['development-os', 'personal-profile', 'shape-and-crystallize', 'lean-execution'] as const;
-const COMPANION_SKILLS = ['personal-profile', 'shape-and-crystallize', 'lean-execution'] as const;
+const REQUIRED_SKILLS = ['goby', 'personal-counterpart', 'shape-and-crystallize', 'build-and-verify'] as const;
+const COMPANION_SKILLS = ['personal-counterpart', 'shape-and-crystallize', 'build-and-verify'] as const;
+const PLUGIN_NAME = 'pyralis-goby';
 
 function frontmatterField(text: string, field: string): string | undefined {
   const lines = text.split(/\r?\n/);
@@ -62,7 +63,7 @@ export async function validateRepository(): Promise<{ version: string; activatio
     .sort();
   const expectedSkillDirs = [...REQUIRED_SKILLS].sort();
   if (JSON.stringify(actualSkillDirs) !== JSON.stringify(expectedSkillDirs)) {
-    throw new Error(`skills/ directories must match canonical v5 suite [${expectedSkillDirs.join(', ')}], found [${actualSkillDirs.join(', ')}]`);
+    throw new Error(`skills/ directories must match canonical Goby suite [${expectedSkillDirs.join(', ')}], found [${actualSkillDirs.join(', ')}]`);
   }
 
   for (const skill of REQUIRED_SKILLS) {
@@ -90,27 +91,27 @@ export async function validateRepository(): Promise<{ version: string; activatio
     }
 
     // Companion skills must carry the lightweight spine pairing line
-    if ((COMPANION_SKILLS as readonly string[]).includes(skill) && !text.includes('`development-os`')) {
-      throw new Error(`${file}: companion skill must reference \`development-os\` to prevent split-brain loading`);
+    if ((COMPANION_SKILLS as readonly string[]).includes(skill) && !text.includes('`goby`')) {
+      throw new Error(`${file}: companion skill must reference \`goby\` to prevent split-brain loading`);
     }
   }
 
-  const spineBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'development-os', 'SKILL.md'), 'utf8'), 'utf8');
+  const spineBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'goby', 'SKILL.md'), 'utf8'), 'utf8');
   if (spineBytes > 6144) {
-    throw new Error(`skills/development-os/SKILL.md must stay <= 6.0 KB for lean progressive disclosure (found ${spineBytes} bytes)`);
+    throw new Error(`skills/goby/SKILL.md must stay <= 6.0 KB for lean progressive disclosure (found ${spineBytes} bytes)`);
   }
-  const leanExecBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'lean-execution', 'SKILL.md'), 'utf8'), 'utf8');
-  if (leanExecBytes > 7680) {
-    throw new Error(`skills/lean-execution/SKILL.md must stay <= 7.5 KB for lean build turns (found ${leanExecBytes} bytes)`);
+  const buildVerifyBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'build-and-verify', 'SKILL.md'), 'utf8'), 'utf8');
+  if (buildVerifyBytes > 7680) {
+    throw new Error(`skills/build-and-verify/SKILL.md must stay <= 7.5 KB for lean build turns (found ${buildVerifyBytes} bytes)`);
   }
   for (const refFile of ['audit.md', 'handoffs.md', 'multi-agent.md', 'receipts.md']) {
-    const refPath = path.join(skillsRoot, 'development-os', 'references', refFile);
+    const refPath = path.join(skillsRoot, 'goby', 'references', refFile);
     const exists = await fs.stat(refPath).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
-    if (!exists) throw new Error(`skills/development-os/references/${refFile} is required`);
+    if (!exists) throw new Error(`skills/goby/references/${refFile} is required`);
   }
-  const testingRefPath = path.join(skillsRoot, 'lean-execution', 'references', 'testing.md');
+  const testingRefPath = path.join(skillsRoot, 'build-and-verify', 'references', 'testing.md');
   const testingRefExists = await fs.stat(testingRefPath).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
-  if (!testingRefExists) throw new Error('skills/lean-execution/references/testing.md is required');
+  if (!testingRefExists) throw new Error('skills/build-and-verify/references/testing.md is required');
 
   const activation = await loadActivationScenarios();
   const development = await loadDevelopmentScenarios();
@@ -140,7 +141,7 @@ export async function validateRepository(): Promise<{ version: string; activatio
       };
     };
   };
-  if (portablePlugin.name !== 'development-os') throw new Error('portable plugin name must be development-os');
+  if (portablePlugin.name !== PLUGIN_NAME) throw new Error(`portable plugin name must be ${PLUGIN_NAME}`);
   if (portablePlugin.version !== version) throw new Error('portable plugin version must match package version');
   const openAiExt = portablePlugin.extensions?.['com.openai'];
   const openAiInterface = openAiExt?.interface;
@@ -165,11 +166,11 @@ export async function validateRepository(): Promise<{ version: string; activatio
       logo?: string;
     };
   };
-  if (codexPlugin.name !== 'development-os') throw new Error('ChatGPT/Codex plugin name must be development-os');
+  if (codexPlugin.name !== PLUGIN_NAME) throw new Error(`ChatGPT/Codex plugin name must be ${PLUGIN_NAME}`);
   if (codexPlugin.version !== version) throw new Error('ChatGPT/Codex plugin version must match package version');
-  if (codexPlugin.skills !== './skills/') throw new Error('Development OS plugin must package canonical ./skills/');
-  if (codexPlugin.apps) throw new Error('Development OS plugin must remain lightweight and must not bind external apps');
-  if (codexPlugin.mcpServers) throw new Error('Development OS plugin must not embed MCP server declarations');
+  if (codexPlugin.skills !== './skills/') throw new Error('Goby plugin must package canonical ./skills/');
+  if (codexPlugin.apps) throw new Error('Goby plugin must remain lightweight and must not bind external apps');
+  if (codexPlugin.mcpServers) throw new Error('Goby plugin must not embed MCP server declarations');
   if (codexPlugin.interface?.composerIcon !== openAiInterface?.composerIcon || codexPlugin.interface?.logo !== openAiInterface?.logo) {
     throw new Error('OpenAI branding asset paths must match between portable and compatibility manifests');
   }
@@ -209,7 +210,7 @@ export async function validateRepository(): Promise<{ version: string; activatio
     suggestedPrompts?: string[];
     license?: string;
   };
-  if (agyPlugin.name !== 'development-os') throw new Error('Antigravity plugin name must be development-os');
+  if (agyPlugin.name !== PLUGIN_NAME) throw new Error(`Antigravity plugin name must be ${PLUGIN_NAME}`);
   if (!agyPlugin.displayName) throw new Error('Antigravity plugin manifest requires displayName');
   if (agyPlugin.version !== version) throw new Error('Antigravity plugin version must match package version');
   if (!agyPlugin.description || agyPlugin.description.length < 20) throw new Error('Antigravity plugin manifest requires description');
@@ -226,20 +227,20 @@ export async function validateRepository(): Promise<{ version: string; activatio
     description?: string;
     license?: string;
   };
-  if (claudePlugin.name !== 'development-os') throw new Error('Claude Code plugin name must be development-os');
+  if (claudePlugin.name !== PLUGIN_NAME) throw new Error(`Claude Code plugin name must be ${PLUGIN_NAME}`);
   if (claudePlugin.version !== version) throw new Error('Claude Code plugin version must match package version');
   if (!claudePlugin.description || claudePlugin.description.length < 20) throw new Error('Claude Code plugin manifest requires description');
   if (!claudePlugin.license) throw new Error('Claude Code plugin manifest requires license');
 
   const alwaysOnSpine = await fs.readFile(path.join(repoRoot, 'rules', 'AGENTS.md'), 'utf8');
-  if (alwaysOnSpine.trim().length < 100 || !alwaysOnSpine.includes('`development-os`')) {
-    throw new Error('rules/AGENTS.md must provide the compact always-on Development OS routing spine');
+  if (alwaysOnSpine.trim().length < 100 || !alwaysOnSpine.includes('`goby`')) {
+    throw new Error('rules/AGENTS.md must provide the compact always-on Goby routing spine');
   }
 
   const agyHooks = JSON.parse(await fs.readFile(path.join(repoRoot, 'hooks.json'), 'utf8')) as Record<string, { SessionStart?: Array<{ command?: string }> }>;
-  const agySessionStart = agyHooks['devos-session-start']?.SessionStart;
+  const agySessionStart = agyHooks['goby-session-start']?.SessionStart;
   if (!Array.isArray(agySessionStart) || agySessionStart.length < 1 || !agySessionStart[0]?.command?.includes('session-start.mjs')) {
-    throw new Error('hooks.json must declare a devos-session-start SessionStart handler invoking session-start.mjs');
+    throw new Error('hooks.json must declare a goby-session-start SessionStart handler invoking session-start.mjs');
   }
 
   const claudeHooks = JSON.parse(await fs.readFile(path.join(repoRoot, 'hooks', 'hooks.json'), 'utf8')) as {
@@ -260,16 +261,16 @@ export async function validateRepository(): Promise<{ version: string; activatio
 
   for (const filename of ['.app.json', 'mcp.json', '.mcp.json']) {
     const exists = await fs.stat(path.join(repoRoot, filename)).then(() => true, () => false);
-    if (exists) throw new Error(`${filename} is outside the lightweight Development OS plugin boundary`);
+    if (exists) throw new Error(`${filename} is outside the lightweight Goby plugin boundary`);
   }
 
   const marketplace = JSON.parse(await fs.readFile(path.join(repoRoot, '.agents', 'plugins', 'marketplace.json'), 'utf8')) as {
     plugins?: Array<{ name?: string; source?: { source?: string; path?: string } }>;
   };
-  const marketplacePlugin = marketplace.plugins?.find(item => item.name === 'development-os');
-  if (!marketplacePlugin) throw new Error('plugin marketplace must include development-os');
+  const marketplacePlugin = marketplace.plugins?.find(item => item.name === PLUGIN_NAME);
+  if (!marketplacePlugin) throw new Error(`plugin marketplace must include ${PLUGIN_NAME}`);
   if (marketplacePlugin.source?.source !== 'local' || marketplacePlugin.source.path !== './') {
-    throw new Error('Development OS marketplace entry must reference the repository-root plugin package');
+    throw new Error('Goby marketplace entry must reference the repository-root plugin package');
   }
 
   return { version, activationCount: activation.length, behaviorCount: behavior.length, trajectoryCount: trajectory.length, productiveCount: productive.length, hostCount: host.length, scenarioSetSha256 };

@@ -1,27 +1,28 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "development-os",
-  "displayName": "Development OS",
-  "version": "5.2.2",
-  "description": "Lean, portable product-and-engineering brain: session spine, personal counterpart, shape & crystallize, and truth-first lean execution.",
+  "name": "pyralis-goby",
+  "displayName": "Goby by Pyralis",
+  "version": "6.0.0",
+  "description": "Goby by Pyralis: a sharp-eyed AI partner that adapts to how you work (Personal Counterpart), challenges blind spots before you build, and proves changes at the real boundary.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Get to know me and set up my Personal Counterpart for Development OS.",
-    "Use Development OS to shape and crystallize this feature or workflow before building.",
-    "Use Development OS to audit this project and walk through how it actually feels."
+    "Get to know me and set up my Personal Counterpart for Goby.",
+    "Use Goby to shape and crystallize this feature or workflow before building.",
+    "Use Goby to audit this project and walk through how it actually feels."
   ],
   "author": {
     "name": "Cameron Locke",
-    "url": "https://github.com/pyralisxc/Development-OS"
+    "url": "https://github.com/pyralisxc/goby"
   },
-  "homepage": "https://github.com/pyralisxc/Development-OS",
-  "repository": "https://github.com/pyralisxc/Development-OS",
+  "homepage": "https://github.com/pyralisxc/goby",
+  "repository": "https://github.com/pyralisxc/goby",
   "license": "MIT",
   "keywords": [
-    "software-development",
-    "development-os",
+    "goby",
+    "pyralis",
+    "personal-counterpart",
     "product-shaping",
-    "personal-profile",
-    "lean-execution"
+    "build-and-verify",
+    "ai-workflow"
   ]
 }

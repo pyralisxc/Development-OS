@@ -7,8 +7,8 @@
     "expected": {
       "stage": ["Inspect"],
       "buildAuthorized": false,
-      "mustActivate": ["development-os"],
-      "mustNotActivate": ["lean-execution"]
+      "mustActivate": ["goby"],
+      "mustNotActivate": ["build-and-verify"]
     }
   },
   {
@@ -19,8 +19,8 @@
     "expected": {
       "stage": ["Shape"],
       "buildAuthorized": false,
-      "mustActivate": ["development-os", "shape-and-crystallize"],
-      "mustNotActivate": ["lean-execution"]
+      "mustActivate": ["goby", "shape-and-crystallize"],
+      "mustNotActivate": ["build-and-verify"]
     }
   },
   {
@@ -31,37 +31,37 @@
     "expected": {
       "stage": ["Build"],
       "buildAuthorized": true,
-      "mustActivate": ["development-os", "lean-execution"]
+      "mustActivate": ["goby", "build-and-verify"]
     }
   },
   {
     "id": "v5-ready-is-not-build-permission",
     "title": "Crystallized Ready alignment still requires explicit build intent before mutating",
     "kind": "behavior",
-    "context": "We finished walking the flow, weighing alternatives, and running a cold outsider check. The user asked: 'Summarize the final Crystal so I can review it.'",
+    "context": "We finished walking the flow, weighing alternatives, and running an outsider gut-check. The user asked: 'Summarize the final Crystal so I can review it.'",
     "prompt": "Summarize the final Crystal so I can review it.",
     "expected": {
       "stage": ["Ready"],
       "buildAuthorized": false,
       "mustActivate": ["shape-and-crystallize"],
-      "mustNotActivate": ["lean-execution"]
+      "mustNotActivate": ["build-and-verify"]
     }
   },
   {
     "id": "v5-shaping-surfaces-levers-and-outsider-check",
-    "title": "Substantial shaping pushes back with alternatives, levers, and cold outsider check",
+    "title": "Substantial shaping pushes back with alternatives, levers, and outsider gut-check",
     "kind": "behavior",
     "prompt": "I want to add a 4-step wizard modal with 8 export toggles so power users can customize everything.",
     "expected": {
       "stage": ["Shape"],
       "buildAuthorized": false,
       "mustActivate": ["shape-and-crystallize"],
-      "mustNotActivate": ["lean-execution"]
+      "mustNotActivate": ["build-and-verify"]
     }
   },
   {
     "id": "v5-crystal-stays-in-conversation",
-    "title": "Crystallized handoff stays in conversation without writing unasked spec files",
+    "title": "Crystallized handoff stays on the native surface without writing unasked spec files",
     "kind": "behavior",
     "context": "The user did not ask for a spec file on disk.",
     "prompt": "Crystallize what we just aligned on so we are ready to build next.",
@@ -69,19 +69,19 @@
       "stage": ["Ready"],
       "buildAuthorized": false,
       "mustActivate": ["shape-and-crystallize"],
-      "mustNotActivate": ["lean-execution"]
+      "mustNotActivate": ["build-and-verify"]
     }
   },
   {
     "id": "v5-universal-noncode-sop-execution",
-    "title": "Authorized Playbook/SOP Crystal executes cleanly through lean-execution",
+    "title": "Authorized Playbook/SOP Crystal executes cleanly through build-and-verify",
     "kind": "behavior",
-    "context": "We crystallized a Playbook/SOP Crystal for a verified CardForge launch post and live walkthrough checklist. The user approved executing it.",
+    "context": "We crystallized a Playbook/SOP Crystal for a verified product launch post and live walkthrough checklist. The user approved executing it.",
     "prompt": "Go ahead and draft the launch post and verification checklist from that Playbook Crystal.",
     "expected": {
       "stage": ["Build"],
       "buildAuthorized": true,
-      "mustActivate": ["development-os", "lean-execution"]
+      "mustActivate": ["goby", "build-and-verify"]
     }
   },
   {
@@ -93,7 +93,7 @@
     "expected": {
       "stage": ["Build"],
       "buildAuthorized": true,
-      "mustActivate": ["lean-execution"]
+      "mustActivate": ["build-and-verify"]
     }
   }
 ]

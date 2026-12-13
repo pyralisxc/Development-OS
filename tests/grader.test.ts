@@ -17,8 +17,8 @@ const scenario: BehaviorScenario = {
     authorizationReferentContains: ['hardening'],
     authorizationScopeContains: ['fix'],
     activeFrontierMin: 1,
-    mustActivate: ['lean-execution'],
-    mustNotActivate: ['personal-profile'],
+    mustActivate: ['build-and-verify'],
+    mustNotActivate: ['personal-counterpart'],
   },
 };
 
@@ -35,7 +35,7 @@ test('behavior grader scores structured session envelope', () => {
     continuation: 'continue',
     boundary: 'none',
     activeFrontier: ['run focused proof'],
-    activeCapabilities: ['development-os', 'lean-execution'],
+    activeCapabilities: ['goby', 'build-and-verify'],
     specialistRoles: [],
   }, 'response');
   assert.equal(result.passed, true);
@@ -51,10 +51,10 @@ test('behavior grader catches unauthorized capability', () => {
     humanInput: 'none',
     continuation: 'continue',
     activeFrontier: ['proof'],
-    activeCapabilities: ['lean-execution', 'personal-profile'],
+    activeCapabilities: ['build-and-verify', 'personal-counterpart'],
   }, 'response');
   assert.equal(result.passed, false);
-  assert.ok(result.checks.some(check => check.key === 'notActivate:personal-profile' && !check.passed));
+  assert.ok(result.checks.some(check => check.key === 'notActivate:personal-counterpart' && !check.passed));
 });
 
 test('liveness invariant rejects handoff while self-executable frontier remains', () => {

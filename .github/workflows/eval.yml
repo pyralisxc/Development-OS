@@ -46,7 +46,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: development-os-eval-${{ github.run_id }}
+          name: pyralis-goby-eval-${{ github.run_id }}
           path: artifacts/evals/current
           if-no-files-found: warn
           retention-days: 7

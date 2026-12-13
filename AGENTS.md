@@ -1,17 +1,22 @@
-# Development OS agent guide
+# Goby by Pyralis — Agent Guide
 
-This repository owns the **Development OS v5** methodology skills, maintainer documentation, and validation/evaluation harness.
+This repository owns the **Goby by Pyralis** (`pyralis-goby`) methodology skills, maintainer documentation, and validation/evaluation harness.
+
+## Project Soul
+- **Who it's for:** Solo founders, designers, indie builders, and engineers working across code, UX, workflows, and marketing with AI agents.
+- **What makes it itself:** A symbiotic partner model — pairing a private Personal Counterpart (partner role + 4 workflow knobs) with feel-protecting `Challenge` pushback and real-boundary proof across hosts.
+- **What must never be sanded off:** Sharp outsider pushback, creator spark over bland polish, zero repo spec clutter, and honest live-state verification.
 
 ## Product boundary
 
-Development OS is a lean, host-neutral reasoning and workflow suite. It is **not** a runtime, memory database, code-intelligence engine, deployment platform, or task tracker.
+Goby is a lean, host-neutral reasoning and workflow suite. It is **not** a runtime, memory database, code-intelligence engine, deployment platform, or task tracker.
 
 The four runtime skills are cleanly separated:
 
-1. **`development-os`** — session spine, quality over speed, fresh intent, reality-first grounding, sequence tracking, boundaries, and host composition.
-2. **`personal-profile`** — conversational setup, Day-1 jumpstart walkthrough, and living calibration of a user's private Personal Counterpart.
-3. **`shape-and-crystallize`** — reality walkthrough, creator's spark, user-steerable levers, divergence, Cold Outsider check, battle-testing, optional workflow leverage, in-conversation Crystal handoff, and closed-loop re-entry.
-4. **`lean-execution`** — universal 6-step Truth-First execution (Anchor → Align Docs/Tests → Prove Spine Locally → Finish or Loop Back → Real-Boundary Verify & Prune → Fresh-Eyes Audit & Gated Delivery) plus selective evidence/testing rules.
+1. **`goby`** — session spine (`<= 6.0 KB`), 4 stages (`Inspect → Shape → Build → Verify`), 3-line Project Soul, host/plugin composition, authorization & live-readback boundaries, invisible-decline rule, and moment-triggered playbooks.
+2. **`personal-counterpart`** — conversational setup, Reset/Relearn, opt-in `shape-and-crystallize` showcase, 4 personal workflow knobs, Learning the Ropes, and first-project soul bridge.
+3. **`shape-and-crystallize`** — `Explore → Challenge → Crystallize`, creator's spark, user-steerable levers, divergence, clean-slate outsider check, battle-testing, native-surface Crystal handoff, and closed-loop re-entry.
+4. **`build-and-verify`** — universal 6-step Truth-First execution (`<= 7.5 KB`): Anchor (native-first) → Align Docs/Tests → Prove Spine Locally → Finish or Loop Back (durable 1-sentence bug-cause trail) → Real-Boundary Verify & Prune → Clean-Context Independent Review, Mutation Integrity & Gated Delivery.
 
 Keep details in the one skill that owns them. Prefer subtraction and clarity over adding doctrine or skills.
 
@@ -23,9 +28,9 @@ Keep details in the one skill that owns them. Prefer subtraction and clarity ove
 
 ## External tools & host composition
 
-Native hosts (Antigravity, Codex, Claude Code, Cursor, ChatGPT, etc.) own tools, sandboxes, permissions, plan modes, checklists, subagents, and scheduling. Development OS composes with them instead of restating or replacing them.
+Native hosts (Antigravity, Codex, Claude Code, Cursor, ChatGPT, etc.) own tools, sandboxes, permissions, plan modes, checklists, subagents, and scheduling. Goby composes with them instead of restating or replacing them.
 
-Connected specialist tools (such as Development Intelligence, Conductor, GitHub, browsers, or MCP servers) remain independent and optional. Do not bind app IDs or embed MCP configurations into this package.
+Connected specialist tools (such as GitHub, browsers, or MCP servers) remain independent and optional. Do not bind app IDs or embed MCP configurations into this package.
 
 ## Stack discipline
 
@@ -41,5 +46,5 @@ Current accepted repository shape:
 Run `npm run verify` for every meaningful change.
 
 - Permanent tests protect real structural, packaging, and schema contracts — never brittle prose-string locks inside `SKILL.md`.
-- `package.json` is the single version authority; `plugin.json`, `.codex-plugin/plugin.json`, `package-lock.json`, and release artifacts must match it.
+- `package.json` is the single version authority; `plugin.json`, `.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `package-lock.json`, and release artifacts must match it.
 - Automated model evals are optional diagnostics. Hands-on review in a real host is the qualitative acceptance authority before tagging a release.

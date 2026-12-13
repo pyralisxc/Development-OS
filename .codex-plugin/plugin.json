@@ -1,33 +1,33 @@
 {
-  "name": "development-os",
-  "version": "5.2.2",
-  "description": "Lean, portable product-and-engineering brain: session spine, personal counterpart, shape & crystallize, and truth-first lean execution.",
+  "name": "pyralis-goby",
+  "version": "6.0.0",
+  "description": "Goby by Pyralis: a sharp-eyed AI partner that adapts to how you work (Personal Counterpart), challenges blind spots before you build, and proves changes at the real boundary.",
   "author": {
     "name": "Cameron Locke",
-    "url": "https://github.com/pyralisxc/Development-OS"
+    "url": "https://github.com/pyralisxc/goby"
   },
   "skills": "./skills/",
-  "onboardingSkill": "./skills/personal-profile/SKILL.md",
+  "onboardingSkill": "./skills/personal-counterpart/SKILL.md",
   "interface": {
-    "displayName": "Development OS",
-    "shortDescription": "Bring your ideas into reality",
-    "longDescription": "Development OS v5 pairs a lean universal product-and-engineering brain (development-os, shape-and-crystallize, lean-execution) with a private Personal Counterpart (personal-profile). Composes with native host tools, permissions, and connected apps.",
+    "displayName": "Goby by Pyralis",
+    "shortDescription": "Shape, challenge & verify work",
+    "longDescription": "Goby by Pyralis pairs a private Personal Counterpart (partner role + 4 workflow knobs) with a lean 4-skill workflow (goby, personal-counterpart, shape-and-crystallize, build-and-verify) that challenges blind spots before building and proves changes at the real boundary across code, UX, workflows, and marketing.",
     "developerName": "Cameron Locke",
     "category": "Productivity",
     "capabilities": [
       "Read"
     ],
-    "websiteURL": "https://github.com/pyralisxc/Development-OS",
-    "supportURL": "https://github.com/pyralisxc/Development-OS/issues",
-    "privacyPolicyURL": "https://github.com/pyralisxc/Development-OS/blob/main/PRIVACY.md",
-    "termsOfServiceURL": "https://github.com/pyralisxc/Development-OS/blob/main/TERMS.md",
+    "websiteURL": "https://github.com/pyralisxc/goby",
+    "supportURL": "https://github.com/pyralisxc/goby/issues",
+    "privacyPolicyURL": "https://github.com/pyralisxc/goby/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/pyralisxc/goby/blob/main/TERMS.md",
     "brandColor": "#0F172A",
     "composerIcon": "./assets/composer-icon.svg",
     "logo": "./assets/logo.svg",
     "defaultPrompt": [
-      "Get to know me and set up my Personal Counterpart for Development OS.",
-      "Use Development OS to shape and crystallize this feature or workflow before building.",
-      "Use Development OS to audit this project and walk through how it actually feels."
+      "Get to know me and set up my Personal Counterpart for Goby.",
+      "Use Goby to shape and crystallize this feature or workflow before building.",
+      "Use Goby to audit this project and walk through how it actually feels."
     ]
   }
 }

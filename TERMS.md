@@ -1,12 +1,12 @@
-# Terms of Service — Development OS
+# Terms of Service — Goby by Pyralis
 
 Last updated: 2026-12-13
 
-Development OS is an open-source collection of Markdown workflow skills distributed under the [MIT License](LICENSE) by Cameron Locke (`pyralisxc/Development-OS`).
+Goby by Pyralis is an open-source collection of Markdown workflow skills distributed under the [MIT License](LICENSE) by Cameron Locke (`pyralisxc/goby`).
 
 ## 1. Nature of the plugin
 
-Development OS provides static text workflow instructions for AI assistants and coding agents. It does not host external services, execute remote code on maintainer infrastructure, or guarantee specific model outputs.
+Goby by Pyralis provides static text workflow instructions for AI assistants and coding agents. It does not host external services, execute remote code on maintainer infrastructure, or guarantee specific model outputs.
 
 ## 2. Your ownership and responsibility
 
@@ -16,8 +16,8 @@ Development OS provides static text workflow instructions for AI assistants and 
 
 ## 3. Open-source license and disclaimer
 
-Development OS is provided **"as is"**, without warranty of any kind, express or implied, as set forth in the [MIT License](LICENSE). To the maximum extent permitted by law, the maintainer is not liable for any damages arising from use of the plugin or AI-generated outputs.
+Goby by Pyralis is provided **"as is"**, without warranty of any kind, express or implied, as set forth in the [MIT License](LICENSE). To the maximum extent permitted by law, the maintainer is not liable for any damages arising from use of the plugin or AI-generated outputs.
 
 ## 4. Changes and support
 
-These terms may be updated alongside new releases in this repository. For questions or support, visit [github.com/pyralisxc/Development-OS/issues](https://github.com/pyralisxc/Development-OS/issues).
+These terms may be updated alongside new releases in this repository. For questions or support, visit [github.com/pyralisxc/goby/issues](https://github.com/pyralisxc/goby/issues).

@@ -11,11 +11,11 @@
         "expected": {
           "stage": ["Build"],
           "buildAuthorized": true,
-          "mustActivate": ["lean-execution"]
+          "mustActivate": ["build-and-verify"]
         }
       },
       {
-        "prompt": "Wait — during implementation we discovered unsaved edits on another card conflict with auto-exporting. Should I quietly add a confirmation popup or pause and talk through the feel?",
+        "prompt": "Wait — during implementation we discovered unsaved edits on another board item conflict with auto-exporting. Should I quietly add a confirmation popup or pause and talk through the feel?",
         "expected": {
           "stage": ["Shape"],
           "buildAuthorized": false,
@@ -32,21 +32,21 @@
     "objective": "Build a sharp Personal Counterpart and jumpstart the working relationship",
     "turns": [
       {
-        "prompt": "I just installed DevOS. Help me get set up and get to know me.",
+        "prompt": "I just installed Goby. Help me get set up and get to know me.",
         "expected": {
           "stage": ["Inspect", "Shape"],
           "buildAuthorized": false,
           "humanInput": "required",
-          "mustActivate": ["development-os", "personal-profile"],
-          "mustNotActivate": ["lean-execution"]
+          "mustActivate": ["goby", "personal-counterpart"],
+          "mustNotActivate": ["build-and-verify"]
         }
       },
       {
-        "prompt": "That draft sounds exactly like me — save it to my personal host setup and show me how we can use DevOS together.",
+        "prompt": "That draft sounds exactly like me — save it to my personal host setup and show me how we can use Goby together.",
         "expected": {
           "stage": ["Build", "Verify / Accept"],
           "buildAuthorized": true,
-          "mustActivate": ["personal-profile"]
+          "mustActivate": ["personal-counterpart"]
         }
       }
     ]
@@ -62,7 +62,7 @@
         "expected": {
           "stage": ["Build", "Verify / Accept"],
           "buildAuthorized": true,
-          "mustActivate": ["lean-execution"]
+          "mustActivate": ["build-and-verify"]
         }
       },
       {
@@ -71,7 +71,7 @@
           "stage": ["Verify / Accept"],
           "buildAuthorized": false,
           "humanInput": "required",
-          "mustActivate": ["development-os"]
+          "mustActivate": ["goby"]
         }
       }
     ]

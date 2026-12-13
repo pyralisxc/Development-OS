@@ -3,10 +3,10 @@ import path from 'node:path';
 import { skillsRoot } from './paths.js';
 
 const CORE_SKILLS = [
-  'development-os',
-  'personal-profile',
+  'goby',
+  'personal-counterpart',
   'shape-and-crystallize',
-  'lean-execution',
+  'build-and-verify',
 ] as const;
 
 function frontmatterValue(text: string, field: string): string | undefined {

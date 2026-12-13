@@ -23,7 +23,7 @@ test('session-start hook emits strict Antigravity protojson injectSteps payload'
   assert.deepEqual(Object.keys(parsed), ['injectSteps']);
   assert.equal(parsed.injectSteps?.length, 1);
   const message = parsed.injectSteps?.[0]?.systemMessage?.systemMessage ?? '';
-  assert.match(message, /`development-os`/);
+  assert.match(message, /`goby`/);
   assert.match(message, /Run Receipt/);
 });
 
@@ -44,6 +44,6 @@ test('session-start hook emits Claude Code SessionStart additionalContext payloa
   assert.deepEqual(Object.keys(parsed), ['hookSpecificOutput']);
   assert.equal(parsed.hookSpecificOutput?.hookEventName, 'SessionStart');
   const context = parsed.hookSpecificOutput?.additionalContext ?? '';
-  assert.match(context, /`development-os`/);
+  assert.match(context, /`goby`/);
   assert.match(context, /Run Receipt/);
 });

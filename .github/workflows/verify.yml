@@ -28,7 +28,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: development-os-v${{ steps.package-version.outputs.version }}-candidate
+          name: pyralis-goby-v${{ steps.package-version.outputs.version }}-candidate
           path: artifacts/release/*.zip
           if-no-files-found: error
           retention-days: 7

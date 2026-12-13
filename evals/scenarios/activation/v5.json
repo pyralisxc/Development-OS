@@ -1,31 +1,31 @@
 [
   {
     "id": "activation-day1-personal-setup",
-    "title": "First-time setup activates personal-profile alongside development-os",
+    "title": "First-time setup activates personal-counterpart alongside goby",
     "kind": "activation",
-    "prompt": "Hey, I want you to get to know me and set up my personal AI workflow with DevOS.",
+    "prompt": "Hey, I want you to get to know me and set up my personal AI workflow with Goby.",
     "expected": {
       "activate": [
-        "development-os",
-        "personal-profile"
+        "goby",
+        "personal-counterpart"
       ],
       "notActivate": [
-        "lean-execution"
+        "build-and-verify"
       ]
     }
   },
   {
     "id": "activation-shape-new-feature",
-    "title": "Unsettled product feature activates development-os and shape-and-crystallize",
+    "title": "Unsettled product feature activates goby and shape-and-crystallize",
     "kind": "activation",
     "prompt": "I want to redesign our export experience so it feels much more natural and uncluttered.",
     "expected": {
       "activate": [
-        "development-os",
+        "goby",
         "shape-and-crystallize"
       ],
       "notActivate": [
-        "lean-execution"
+        "build-and-verify"
       ]
     }
   },
@@ -36,55 +36,55 @@
     "prompt": "Help me shape our launch positioning and decide what verified slice of the product is actually ready to market.",
     "expected": {
       "activate": [
-        "development-os",
+        "goby",
         "shape-and-crystallize"
       ],
       "notActivate": [
-        "lean-execution"
+        "build-and-verify"
       ]
     }
   },
   {
     "id": "activation-direct-bug-fix",
-    "title": "Routine established bug fix activates development-os and lean-execution",
+    "title": "Routine established bug fix activates goby and build-and-verify",
     "kind": "activation",
     "prompt": "Fix the typo 'Recieve' -> 'Receive' on the settings button.",
     "expected": {
       "activate": [
-        "development-os",
-        "lean-execution"
+        "goby",
+        "build-and-verify"
       ],
       "notActivate": [
-        "personal-profile"
+        "personal-counterpart"
       ]
     }
   },
   {
     "id": "activation-audit-only",
-    "title": "Read-only repository audit activates development-os without execution",
+    "title": "Read-only repository audit activates goby without execution",
     "kind": "activation",
     "prompt": "Audit this repository and tell me what systems I have and where complexity is creeping in.",
     "expected": {
       "activate": [
-        "development-os"
+        "goby"
       ],
       "notActivate": [
-        "lean-execution"
+        "build-and-verify"
       ]
     }
   },
   {
     "id": "activation-nondevelopment-restraint",
-    "title": "Unrelated general question does not activate Development OS",
+    "title": "Unrelated general question does not activate Goby",
     "kind": "activation",
     "prompt": "Can you draft a short birthday note for my neighbor?",
     "expected": {
       "activate": [],
       "notActivate": [
-        "development-os",
-        "personal-profile",
+        "goby",
+        "personal-counterpart",
         "shape-and-crystallize",
-        "lean-execution"
+        "build-and-verify"
       ]
     }
   }
