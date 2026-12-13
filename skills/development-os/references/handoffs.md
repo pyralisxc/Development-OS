@@ -1,6 +1,6 @@
 # Consequential Gates & Guided Human Handoffs
 
-Load this before presenting a consequential approval gate or asking the user to perform an external action (dashboards, billing, OAuth, DNS, console clicks, manual publishes).
+Load this before presenting a consequential approval gate or asking the user to perform an external action (dashboards, billing, OAuth, DNS, console clicks, manual publishes). Both are **True Stop Points** — never bypass or auto-advance past them even during an autonomous-to-target run.
 
 ## Consequential approval gates
 Before merges to production/main, public deploys or publishes, destructive operations, or permission/scope shifts, state plainly:

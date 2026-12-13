@@ -1,10 +1,14 @@
-# Subagents & Parallel Worker Hygiene
+# Subagents, Run Ownership & Worker Hygiene
 
 Load this before spawning subagents or coordinating parallel workers.
 
-1. **Pass only what the role needs — withhold bias intentionally:**
+1. **Own the baton across internal relays:** Once a run has an explicit authorized target, the lead agent is the Run Owner until the target is proven or a **True Stop Point** hits:
+   - *Internal relays are never stop points:* a worker finishing a slice, a reviewer returning fixable defects, research returning, or one slice of a multi-slice target completing all route back to the lead to absorb and drive forward. Answer worker questions already settled by the Crystal or project docs directly instead of forwarding them to the human.
+   - *True Stop Points (the only reasons to hand the mic back during an authorized run):* **(a)** target reached with real-boundary proof, **(b)** `Challenge` snag or unsettled product/UX call, **(c)** consequential or host gate, **(d)** **two stuck attempts without a clear root cause** counted across the entire run for the affected slice (excluding routine lint/type fixes; pause only the affected slice), or **(e)** user redirect.
+2. **Worker return contract & host-agnostic pickup:** Tell every spawned worker to report back to the Run Owner and never treat the human as dispatcher unless a True Stop Point hits. Whenever a worker returns — or whenever the lead inspects open host tasks or async channels — pull waiting outputs forward to the next step rather than dumping raw status on the human.
+3. **Pass only what the role needs — withhold bias intentionally:**
    - **Outsider gut-check (`Shape → Challenge`):** withhold the Personal Counterpart and prior chat momentum; pass only the candidate concept, flow, or live UI and ask for an honest first-time reaction.
    - **Clean-context reviewer (`Build` Step 6):** withhold build chat history; pass only the diff/built artifact, the Crystal, and the 3-line Project Soul.
    - **Scoped builder worker:** pass only the assigned Crystal slice, repo rules, and explicit file/surface boundaries.
-2. **One owner per slice:** Never let two parallel workers mutate the same files or write conflicting updates to the same living doc or tracker item.
-3. **Write durable results before closing:** Keep long-running agent contexts lean — each worker writes its durable outcome (commit/PR, issue comment, doc update, or host Task/Brief handoff) to the canonical home before closing, returning only a tight summary and open forks.
+4. **One owner per slice & isolate multi-stage runs:** Never let two parallel workers mutate the same files or write conflicting updates to the same living doc or tracker item. When advancing across multiple stages toward a target checkpoint, push `Challenge` outsider checks and Step 6 code reviews into fresh subagents so exploration reads don't crowd the build window.
+5. **Write durable results, close cleanly & keep open loops tight:** Before closing, each worker writes its durable outcome (commit/PR, issue comment, doc update, or host Task/Brief handoff) to the canonical home, returning only a tight summary and open forks — and the lead closes finished worker threads cleanly so completed work doesn't linger in context. Before opening another parallel stream when unfinished loops are already sitting idle, offer a quick native-surface close/park check; whenever the user asks *"where are we"* or *"clean up"*, reconcile open work directly from live native host and project surfaces without inventing markdown trackers.
