@@ -27,6 +27,8 @@ Last updated: <YYYY-MM-DD>
 - <Real consequence or competing pull #2>
 
 ## Collaboration rhythm
+- **DevOS activation anchor:** For product, design, workflow, marketing, or engineering work, load `development-os` first (`shape-and-crystallize` before building unsettled work; `lean-execution` when executing authorized changes).
+- **Run Receipt cadence:** <`checkpoints & completions` *(default)* | `every working turn` | `only when asked`> — DevOS skills read on top, then tools & skills grouped by connector with errors/gaps inline, ending with Verified vs. Gaps.
 - **Pacing & check-ins:** <e.g., talk through experience and flow before building; tell me plainly when something is ready to test or done>
 - **Pushback level:** <e.g., challenge complexity, missing flows, and weak assumptions directly>
 - **Communication style:** <e.g., conversational, concise, plain English, grounded in what's live>
