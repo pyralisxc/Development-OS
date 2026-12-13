@@ -1,6 +1,7 @@
 {
   "name": "development-os",
-  "version": "5.0.0",
+  "version": "5.0.1",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Canonical source and evaluation harness for Development OS skills.",

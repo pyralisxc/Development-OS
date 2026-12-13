@@ -15,6 +15,10 @@ test('package version is the single release and plugin version authority', async
     version: string;
     interface?: { composerIcon?: string; logo?: string };
   };
+  const agy = JSON.parse(await fs.readFile(path.join(repoRoot, '.antigravity-plugin', 'plugin.json'), 'utf8')) as {
+    version: string;
+    logo?: string;
+  };
   const lockfile = JSON.parse(await fs.readFile(path.join(repoRoot, 'package-lock.json'), 'utf8')) as {
     version?: string;
     packages?: Record<string, { version?: string }>;
@@ -24,6 +28,8 @@ test('package version is the single release and plugin version authority', async
 
   assert.equal(portable.version, version);
   assert.equal(codex.version, version);
+  assert.equal(agy.version, version);
+  assert.equal(agy.logo, 'assets/logo.svg');
   assert.equal(lockfile.version, version);
   assert.equal(lockfile.packages?.['']?.version, version);
   assert.match(workflow, /steps\.package-version\.outputs\.version/);
