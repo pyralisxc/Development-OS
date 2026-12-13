@@ -95,6 +95,16 @@ export async function validateRepository(): Promise<{ version: string; activatio
     }
   }
 
+  const spineBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'development-os', 'SKILL.md'), 'utf8'), 'utf8');
+  if (spineBytes > 5632) {
+    throw new Error(`skills/development-os/SKILL.md must stay <= 5.5 KB for lean progressive disclosure (found ${spineBytes} bytes)`);
+  }
+  for (const refFile of ['audit.md', 'handoffs.md', 'multi-agent.md', 'receipts.md']) {
+    const refPath = path.join(skillsRoot, 'development-os', 'references', refFile);
+    const exists = await fs.stat(refPath).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
+    if (!exists) throw new Error(`skills/development-os/references/${refFile} is required`);
+  }
+
   const activation = await loadActivationScenarios();
   const development = await loadDevelopmentScenarios();
   const behavior = await loadBehaviorScenarios();

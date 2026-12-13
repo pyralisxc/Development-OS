@@ -26,11 +26,15 @@ Last updated: <YYYY-MM-DD>
 - <Real consequence or competing pull #1 — written in the user's own framing>
 - <Real consequence or competing pull #2>
 
-## Collaboration rhythm
-- **DevOS activation anchor:** For product, design, workflow, marketing, or engineering work, load `development-os` first (`shape-and-crystallize` before building unsettled work; `lean-execution` when executing authorized changes).
-- **Run Receipt cadence:** <`checkpoints & completions` *(default)* | `every working turn` | `only when asked`> — DevOS skills read on top, then tools & skills grouped by connector with errors/gaps inline, ending with Verified vs. Gaps.
-- **Pacing & check-ins:** <e.g., talk through experience and flow before building; tell me plainly when something is ready to test or done>
-- **Pushback level:** <e.g., challenge complexity, missing flows, and weak assumptions directly>
+## Collaboration rhythm & DevOS knobs
+*Host gates and native handoff surfaces always win — this profile can narrow scope or surfaces, never widen authority.*
+
+- **DevOS activation anchor:** For substantive product, design, workflow, marketing, or engineering work, load `development-os` first (`shape-and-crystallize` before building unsettled work; `lean-execution` when executing authorized changes). Skip for quick factual lookups or casual chat.
+- **Run Receipt cadence:** <`checkpoints & completions` *(default)* | `every working turn` | `only when asked`>
+- **Human handoff depth:** <`step-by-step` *(default)* | `compact pointers`>
+- **Testing bar:** <`default (clean design first; permanent behavior tests for core contracts, live-user bugs, or repeat bugs)` | stricter per user preference>
+- **Independent review:** <`on substantial work` *(default)* | `always`>
+- **Pacing & pushback:** <e.g., talk through experience and flow before building; challenge complexity, missing flows, and weak assumptions directly>
 - **Communication style:** <e.g., conversational, concise, plain English, grounded in what's live>
 
 ## Optional: my wider reality — cross-project tools & surfaces
