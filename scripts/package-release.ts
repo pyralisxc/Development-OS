@@ -47,6 +47,8 @@ async function main() {
   await fs.copyFile(path.join(repoRoot, 'plugin.json'), path.join(pluginRoot, 'plugin.json'));
   await fs.copyFile(path.join(repoRoot, 'README.md'), path.join(pluginRoot, 'README.md'));
   await fs.copyFile(path.join(repoRoot, 'LICENSE'), path.join(pluginRoot, 'LICENSE'));
+  await fs.copyFile(path.join(repoRoot, 'PRIVACY.md'), path.join(pluginRoot, 'PRIVACY.md'));
+  await fs.copyFile(path.join(repoRoot, 'TERMS.md'), path.join(pluginRoot, 'TERMS.md'));
   await fs.cp(path.join(repoRoot, '.antigravity-plugin'), path.join(pluginRoot, '.antigravity-plugin'), { recursive: true });
   await fs.cp(path.join(repoRoot, '.codex-plugin'), path.join(pluginRoot, '.codex-plugin'), { recursive: true });
   await fs.cp(path.join(repoRoot, '.agents'), path.join(pluginRoot, '.agents'), { recursive: true });

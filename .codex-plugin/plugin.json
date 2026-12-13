@@ -1,20 +1,26 @@
 {
   "name": "development-os",
-  "version": "5.0.1",
+  "version": "5.0.2",
   "description": "Lean, portable product-and-engineering brain: session spine, personal counterpart, shape & crystallize, and truth-first lean execution.",
   "author": {
-    "name": "Development OS"
+    "name": "Cameron Locke",
+    "url": "https://github.com/pyralisxc/Development-OS"
   },
   "skills": "./skills/",
+  "onboardingSkill": "./skills/personal-profile/SKILL.md",
   "interface": {
     "displayName": "Development OS",
-    "shortDescription": "Shape, crystallize, execute, and personalize AI product work.",
+    "shortDescription": "Bring your ideas into reality",
     "longDescription": "Development OS v5 pairs a lean universal product-and-engineering brain (development-os, shape-and-crystallize, lean-execution) with a private Personal Counterpart (personal-profile). Composes with native host tools, permissions, and connected apps.",
-    "developerName": "Development OS",
+    "developerName": "Cameron Locke",
     "category": "Productivity",
     "capabilities": [
       "Read"
     ],
+    "websiteURL": "https://github.com/pyralisxc/Development-OS",
+    "supportURL": "https://github.com/pyralisxc/Development-OS/issues",
+    "privacyPolicyURL": "https://github.com/pyralisxc/Development-OS/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/pyralisxc/Development-OS/blob/main/TERMS.md",
     "brandColor": "#0F172A",
     "composerIcon": "./assets/composer-icon.svg",
     "logo": "./assets/logo.svg",
