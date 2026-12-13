@@ -21,8 +21,8 @@ This package intentionally contains:
 ## Packaging layout
 
 The repository root is the portable plugin package:
-- `skills/` — canonical `SKILL.md` skills and lightweight `references/` (usable directly in Antigravity, Claude, Claude Code, Cursor, Codex, and any `agentskills.io`-compatible host).
-- `rules/AGENTS.md` — compact (~18-line) always-on Development OS routing spine auto-loaded by Antigravity plugins and reusable in Claude Code / Codex global rules.
+- `skills/` — canonical `SKILL.md` skills (with a ~1.2k-token `development-os` spine) and moment-triggered `references/` (`audit.md`, `handoffs.md`, `multi-agent.md`, `receipts.md`, `profile-template.md`, and shaping lenses) usable directly in Antigravity, Claude, Claude Code, Cursor, Codex, and any `agentskills.io`-compatible host.
+- `rules/AGENTS.md` — compact router + 2-line safety floor auto-loaded by Antigravity plugins and reusable in Claude Code / Codex global rules (zero skill-load overhead on quick factual lookups).
 - `hooks.json`, `hooks/hooks.json`, `hooks/session-start.mjs` — dual-host `SessionStart` hooks for Antigravity and Claude Code (re-anchoring Development OS on startup and post-compaction).
 - `.antigravity-plugin/plugin.json` — Google Antigravity Marketplace manifest (`https://antigravity.google/schemas/v1/plugin.json`).
 - `.claude-plugin/plugin.json` — Claude / Claude Code plugin manifest.

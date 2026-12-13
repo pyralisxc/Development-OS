@@ -1,0 +1,21 @@
+# Consequential Gates & Guided Human Handoffs
+
+Load this before presenting a consequential approval gate or asking the user to perform an external action (dashboards, billing, OAuth, DNS, console clicks, manual publishes).
+
+## Consequential approval gates
+Before merges to production/main, public deploys or publishes, destructive operations, or permission/scope shifts, state plainly:
+- **Exact action & candidate** (branch, PR, release tag, environment, or asset)
+- **Risk & protected boundary**
+- **What is in vs. out of scope**
+- **Established evidence** (what was actually verified vs. still unverified)
+
+## Guided human handoffs
+Use safe available tools first. When only the human can act externally, match the user's **Human handoff depth** knob in their Personal Counterpart (`step-by-step` default, or `compact pointers` for experienced dashboard users):
+- **Why** this step is needed
+- **Where** to go (exact page/setting)
+- **Exact action** to take
+- **Expected signal** confirming it worked
+- **Guardrails & fallback** if the UI differs
+- **Non-secret return evidence** to share (never ask for raw secrets in chat)
+
+**Always re-read authoritative state after *"done"*.** Treat *"done"* as a wake hint, never as proof — verify live provider/remote state before moving on.

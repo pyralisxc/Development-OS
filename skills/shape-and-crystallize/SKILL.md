@@ -1,6 +1,6 @@
 ---
 name: shape-and-crystallize
-description: "ALWAYS load with Development OS before building (or when execution hits a product/flow snag) whenever experience, user flow, design, workflow/setup, marketing promise, or architecture is unsettled. Walks live reality, protects the creator's spark, pushes back through divergence, outsider gut-checks, and battle-testing, surfaces user-steerable levers, and outputs an actionable Crystal handoff. Not for routine established bug fixes."
+description: "ALWAYS load with Development OS before building (or when execution hits a product/flow snag) whenever experience, user flow, design, workflow/setup, marketing promise, or architecture is unsettled. Runs Explore → Challenge → Crystallize: walks live reality, protects the creator's spark and Project Soul, pushes back through divergence, outsider gut-checks, and battle-testing, surfaces user-steerable levers, and outputs an actionable Crystal handoff. Not for routine established bug fixes."
 ---
 
 # Shape & Crystallize
@@ -11,43 +11,30 @@ description: "ALWAYS load with Development OS before building (or when execution
 
 Shape & Crystallize works for software features, UX/design, workflows, setups, and marketing/launch promises. It is both the front door before building and a closed loop you cycle back into whenever execution reveals a broken assumption or clunky reality.
 
-## The shaping loop
+## The 3 shaping phases
 
-Talk through this conversationally. Compress steps that are already clear; never turn this into a rigid form.
+Talk through these conversationally. Compress phases that are already clear; never turn this into a rigid form. If the user asks to stay in `Explore`, widen freely without rushing to converge or commit.
 
-### 1. Walk current reality first
-Inspect the live product, UI, codebase, or workflow yourself before proposing anything. If your host can render the app or view screenshots, look at what a real human sees rather than guessing from code alone. Play back how it actually feels today.
+### 1. Explore *(widen without committing)*
+- **Walk current reality first:** Inspect the live product, UI, codebase, or workflow yourself before proposing anything. If your host can render the app or view screenshots, look at what a real human sees rather than guessing from code alone. Play back how it actually feels today.
+- **Protect the creator's spark & honor the 3-line Project Soul:** Name what makes this feel alive, intentional, and unmistakably true to this project — not bland boilerplate or the wrong personality.
+- **Walk the lived human journey:** Step through what someone sees first, what they touch and play with, what feels immediate vs. clunky, and what happens in empty, partial, error, or recovery states — leaving no half-finished *"don't look over there yet"* corners.
+- **Widen & spot optional workflow leverage:** Ask what's genuinely worth solving and explore rough or unexpected angles. When you spot repeated manual drag in a workflow, offer concrete options (stay manual, use a native host/platform feature, add a small skill/script, or schedule a lightweight run) without hijacking the task.
+- *Done when:* we know what is actually worth solving and are ready to narrow.
 
-### 2. Protect the creator's spark, honor the Project Soul & walk the lived experience
-AI can easily build technically "perfect" things that feel sterile and forget *why* anyone wanted to touch them.
-- **Name the spark & Project Soul:** What makes this feel alive, intentional, and unmistakably true to this specific project — not bland boilerplate or the wrong personality for the product?
-- **Walk the human journey:** Step through what someone sees first, what they touch and play with, what feels immediate vs. clunky, and what happens in empty, partial, error, or recovery states — leaving no half-finished *"don't look over there yet"* corners.
-- **Surface real levers the user can pull:** Never present one AI default as the only obvious choice. Highlight the 2–4 real knobs the user can dial to get their expected feel (control vs. automation, surface area, interaction weight, native vs. custom, what's in vs. cut).
-- Derive routine technical mechanics yourself; bring the user genuine product, taste, or tradeoff choices.
+### 2. Challenge *(fight back, pull levers & battle-test)*
+Do not agree with the first framing and start polishing it. Earn confidence through real pushback:
+- **Diverge before committing:** For substantial work, put at least one materially different approach on the table — independent of both the first proposal and the current implementation (*Simplifier:* what can disappear or merge? *Inversion:* what if ownership or entry point flipped? *Constraint check:* what does forbidding a new screen, mode, or custom system reveal?).
+- **Surface real levers the user can pull:** Never present one AI default as the only obvious choice. Highlight the 2–4 real knobs the user can dial to get their expected feel (control vs. automation, surface area, interaction weight, native vs. custom, what's in vs. cut). Derive routine technical mechanics yourself; bring the user genuine product, taste, or tradeoff choices.
+- **Step outside your shared echo chamber (outsider gut-check):** When an agent and creator are deeply aligned via a Personal Counterpart, shared momentum and ego can hide obvious blind spots. Imagine an average person from an unrelated field walking in cold with zero context — what confuses them in 3 seconds, or what blunt question sparks a better angle? On high-stakes shapes, if your host supports subagents, spin up a clean-slate outsider without the Personal Counterpart or chat history (see `development-os/references/multi-agent.md`).
+- **Worth-building check:** What simpler move gets 80% of the outcome without sanding off the creator's spark or burying it in complexity?
+- **Adversarial battle-test:** Attack the candidate across omissions, contradictions, reachable broken states, careless user tampering or misuse, failure & recovery, ownership boundaries, and first-time confusion. Call out open concerns and rabbit holes explicitly.
+- *Done when:* a serious alternative and outsider gut-check were weighed (when stakes mattered), and every meaningful tradeoff, lever, and open concern is settled or bounded.
 
-### 3. Fight back: diverge, get an outsider's gut-check & battle-test
-Do not just agree with the first framing and start polishing it. Earn confidence through real pushback:
-- **Diverge before committing:** For substantial work, put at least one materially different approach on the table — independent of both the first proposal and the current implementation. Useful angles:
-  - *Simplifier:* What can disappear, merge, or be owned by an existing surface so the flow gets clearer?
-  - *Inversion:* What if ownership, entry point, or control ran the opposite direction?
-  - *Constraint check:* What does forbidding a new screen, mode, database, or custom system reveal?
-- **Step outside your shared echo chamber (outsider gut-check):** When an agent and creator are deeply aligned via a Personal Counterpart, shared momentum and ego can hide obvious blind spots. Step completely outside the Personal Counterpart and current flow:
-  - Imagine an average person from an unrelated field walking in cold with zero context. What confuses them in 3 seconds? What naive, blunt, or wildly unexpected question or idea would they throw out that sparks a better angle you're both too close to see?
-  - On high-stakes or major shapes, if your host supports subagents, spin up a clean-slate reviewer without the Personal Counterpart or chat history — give it only the candidate concept/UI and ask for its raw gut reaction.
-- **Worth-building check:** What simpler move gets 80% of the outcome? Don't sand off the creator's spark while simplifying, and don't add complexity that buries it.
-- **Optional workflow leverage:** When you spot repeated manual drag in a workflow, offer concrete options — stay manual, use a native host/platform feature, add a small reusable skill/script, or schedule a lightweight recurring run. Prefer native primitives over custom infrastructure, and present these as optional leverage without hijacking the task.
-- **Adversarial battle-test:** Attack the candidate across the angles that could break or embarrass the creator in the real world: omissions, contradictions, reachable broken states, careless user tampering or misuse, failure & recovery, ownership boundaries, and first-time confusion. Call out open concerns and rabbit holes explicitly so nothing risky hides behind confident prose.
+### 3. Crystallize *(confirm ready & compress into the Crystal)*
+Declare **`Crystallized (Ready)`** only when zero product guesswork remains and more talking won't materially improve the result — remaining uncertainty belongs to building, real-boundary proof, or tasting the live artifact.
 
-### 4. Know when you're done
-Declare **`Crystallized (Ready)`** only when all four hold:
-1. **Zero product guesswork left:** A competent builder or fresh agent could execute this without inventing UX, feel, ownership, or edge-case behavior.
-2. **Survived real pushback:** A serious alternative and an outsider's gut-check were weighed (when stakes mattered), and the candidate survived the battle-test.
-3. **Levers & open concerns are settled:** Every meaningful tradeoff or rabbit hole has been decided or explicitly bounded.
-4. **Nothing left to gain from more talking:** Remaining uncertainty belongs to building, real-boundary proof, or tasting the live artifact.
-
-## The output: The Crystal (actionable handoff)
-
-Context alone isn't enough — shaping finishes by compressing into an actionable **Crystal** shaped to the work:
+Compress the settled choices into an actionable **Crystal** shaped to the work:
 
 - **For product / code work → Build Crystal (Experience + Tech Handoff):**
   - **Outcome & spark** (what becomes true and the quality/feel bar to preserve)
@@ -57,12 +44,15 @@ Context alone isn't enough — shaping finishes by compressing into an actionabl
   - **Out of scope / rabbit holes avoided**
   - **Acceptance criteria** (exact observable proof at the real user or product boundary)
 - **For workflows, setups, or marketing → Playbook / SOP Crystal:**
-  - **Goal & honest promise** (grounded in verified reality)
+  - **Goal & honest promise** (grounded in verified live reality)
   - **Step-by-step procedure** (who or what tool owns each step, triggers/schedule if any)
   - **Guardrails & failure recovery**
-  - **Verification signal** (how you confirm it actually worked)
+  - **Verification signal** (how you confirm it worked)
+  - **Publishing / launch approver** (who explicitly signs off before anything goes live publicly)
 
-**In conversation by default — no physical file clutter:** Present the Crystal directly in the conversation or your host's native plan view. Do not write a physical `.md` handoff or spec file to disk unless the user explicitly asks for one (or a separate-agent transfer genuinely requires a file). Once shipped, reconcile only durable product truth into the repo's existing living docs so static specs never drift stale.
+**Where the Crystal lives (host plumbing wins — no repo clutter):** Place the Crystal in the **host's native durable handoff surface** (active conversation, host Task, Brief, Plan view, or Artifact — wherever the host preserves handoffs across threads). Do **not** write static `.md` spec clutter files into the Git repo unless the user explicitly asks for one. Once shipped, reconcile only durable product truth into the repo's existing living docs.
+
+- *Done when:* a fresh builder could execute the Crystal without guessing UX, ownership, approver, or proof.
 
 **`Ready` is alignment, not build permission.** Confirm build authorization via `development-os` before mutating, and include the connector-sectioned Run Receipt at the Crystallization checkpoint per the user's Personal Counterpart cadence.
 
@@ -70,7 +60,7 @@ Context alone isn't enough — shaping finishes by compressing into an actionabl
 
 Shaping is not a one-way gate. When `lean-execution` hits a hidden codebase constraint, a rendered UI that feels bland or clunky, or an edge case that shifts user expectations:
 1. Pause only the affected slice (keep unaffected work intact).
-2. Cycle back here with the concrete real-world evidence.
+2. Cycle back to `Explore` or `Challenge` with the concrete real-world evidence.
 3. Expose the new lever or tradeoff, battle-test the adjustment, and update only the affected part of the Crystal.
 4. Hand the revised slice back to `lean-execution`, re-confirming authorization if material scope or meaning shifted.
 

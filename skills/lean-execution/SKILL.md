@@ -32,54 +32,59 @@ Because the last save is recoverable, make your active working space **speak the
   - *In code:* iterate in the project's lowest-friction environment first (local dev server / local build / local checks — zero unnecessary push, CI, or deploy spam) so you feel immediately whether the Crystal holds up.
   - *In workflows/marketing/design:* dry-run or draft **one** complete real core asset/pass end-to-end before scaling variants or automating it.
 
-### 4. Finish Cohesively — or Loop Back *(canonical owners + circuit breaker)*
-- Complete the remaining authorized changes cleanly: change **canonical owners** instead of bolting on workarounds or shadow state, preserve the Crystal's **spark and feel**, and keep diffs/deliverables tight and reviewable.
-- **Hard circuit breaker (closed-loop re-entry):** The moment reality fights back — a hidden codebase constraint, a rendered UI that feels clunky or bland, or an edge case that shifts user expectations — **never hack around it or silently invent product rules**. Pause *only* the affected slice, cycle back to `shape-and-crystallize` with concrete evidence, re-align, and resume.
+### 4. Finish Cohesively — or Loop Back *(canonical owners + stop-and-rethink)*
+- Complete the remaining authorized changes cleanly: change canonical owners instead of bolting on workarounds or shadow state, preserve the Crystal's spark and feel, and keep diffs/deliverables tight and reviewable.
+- **Product/feel circuit breaker:** The moment reality fights back — a hidden codebase constraint, a rendered UI that feels clunky or bland, or an edge case that shifts user expectations — never hack around it or silently invent product rules. Pause only the affected slice, cycle back to `shape-and-crystallize` (`Explore` or `Challenge`) with concrete evidence, re-align, and resume.
+- **Stop and rethink after two unclear failures:** If two real fix attempts fail for unclear reasons on a stubborn bug, test, or build error, stop patching — revert failed scratch clutter to the last clean save, re-read the failure from scratch, and either isolate the actual root cause or surface the real fork to the user.
 - **For established bugs:** reproduce at the smallest real boundary → identify the violated guarantee → fix the canonical owner → verify at the real boundary. If expected behavior itself is unclear, loop back to `shape-and-crystallize` instead of letting old tests decide.
 
 ### 5. Verify at the Real Boundary, Loop Back if Needed & Prune
-- Run the aligned durable tests and focused checks in the project's local/fast lane first.
-- **Follow the project's own verification & delivery flow** (local artifact/build, PR + Preview/Staging, trunk + feature flags, draft → publish, or whatever the project defines — never force one fixed branching or deployment pattern). Where a deployed/staging step is needed to verify live behavior, **batch one cohesive candidate** rather than spamming tiny pushes or micro-PRs for half-finished pieces. Unit mocks prove internal logic — **never live UI feel or external reality**.
+- **For code & UI:** run aligned durable tests and local/fast checks first, then follow the project's own verification & delivery flow (local build, PR + Preview/Staging, trunk + flags, or whatever the project defines — batching one cohesive candidate rather than spamming micro-PRs). Unit mocks prove internal logic — never live UI feel or external reality.
+- **For marketing, copy, design, or non-code workflows:** verify at the real user boundary before anything goes live:
+  1. **Every claim matches live working reality today** (verified against live app/Preview — never promising unshipped branch or mock behavior).
+  2. **One real human sees the actual rendered asset** before it publishes publicly.
+  3. **Explicit sign-off from the named publishing/launch approver** before publishing.
 - **Verification loop-back (two clean return paths):**
-  - If verification catches an **execution defect** (bug, broken wiring, missed edge case, rough corner whose intended behavior is already clear) → **loop back to Step 3/4 (Build)**, fix the canonical owner, and re-verify.
-  - If verification catches a **product/feel defect** (built to the Crystal, yet feels wrong, clunky, or breaks an assumption) → **loop back to `shape-and-crystallize`** for just the affected slice.
+  - Execution defect (bug, broken wiring, missed edge case whose intended behavior is already clear) → loop back to Step 3/4 (`Build`), fix the canonical owner, and re-verify.
+  - Product/feel defect (built to the Crystal, yet feels wrong, clunky, or breaks an assumption) → loop back to `shape-and-crystallize` for just the affected slice.
 - **Prune ruthlessly:** delete all temporary probes, debug scripts, and scratch fixtures; retire superseded code paths in scope; confirm nothing added needless complexity.
 
 ### 6. Independent Review, Mutation Integrity & Gated Delivery
-- **Fresh-context review (don't just grade your own homework):**
-  - When your host supports subagents (Antigravity, Claude Code, Codex), spin up a **separate clean-context reviewer** for substantial changes — give it only the diff/built artifact, Crystal, and Project Soul (no build history) to check for missed edge cases, complexity, or half-finished *"don't look over there yet"* corners.
+- **Clean-context review (don't just grade your own homework):**
+  - Honor the user's **Independent review** knob in their Personal Counterpart (`on substantial work` default, or `always`). When your host supports subagents (Antigravity, Claude Code, Codex), spin up a **separate clean-context reviewer** — pass only the diff/built artifact, Crystal, and 3-line Project Soul (no build chat history; see `development-os/references/multi-agent.md`) to check for missed edge cases, complexity, or half-finished *"don't look over there yet"* corners.
   - On single-agent hosts, step back and run a skeptical cold-read of the built artifact as a whole. If anything falls short, loop back before delivering.
 - **Mutation integrity & read-before-replay:**
   - Distinguish local state from published remote authority; never claim a push, PR, deploy, publish, or external mutation succeeded until authoritative remote state moved.
   - After any interrupted, timed-out, or ambiguous external write, inspect authoritative remote state before replaying so you never duplicate or clobber records; if a multi-effect write partially landed, report it honestly as partial (neither zero nor complete) and reconcile before retrying.
-- Deliver one cohesive candidate through the project's native delivery path and keep human acceptance separate from production/public promotion (such as merging to production/main, publishing live, or destructive ops).
+- Deliver one cohesive candidate through the project's native delivery path and keep human acceptance separate from production/public promotion (such as merging to production/main, publishing live, or destructive ops). **Host gates always win.**
 - Hand back a concise delivery summary (what changed, exact real-boundary proof, any remaining risk, and what awaits human eyes or approval) plus the connector-sectioned Run Receipt (honoring the user's Personal Counterpart cadence).
 
 ## Evidence & testing guidelines
 
-**Core rule:** permanent tests should protect stable underlying behavior so the UX/UI and implementation stay free to evolve around them. *(If a project's `AGENTS.md` or the user's Personal Counterpart sets a stricter testing rule, follow that stricter rule.)*
+**Core rule:** permanent tests should protect stable underlying behavior so the UX/UI and implementation stay free to evolve around them. *(If a project's `AGENTS.md` or the user's Personal Counterpart **Testing bar** knob sets a stricter rule, follow that stricter rule.)*
 
-1. **When a test earns permanence:** Keep a permanent test only when all three hold:
-   - **Real harm, core contract, or Rule of Two:** Breaking this guarantee would hurt users, corrupt/lose data, breach auth/privacy/security, break billing/entitlements, break migrations/file formats/public contracts, break a core user promise — **or** it fixes a **repeat bug** (came back after a prior fix) or **live-user production bug**. *(First-time one-off bugs on moving features or early UI flows: reproduce → fix the canonical owner → verify live at the real boundary → delete the temporary repro probe instead of pouring permanent test cement around moving parts.)*
+1. **When a test earns permanence:** First check whether a cleaner design (stronger types, schema validation, single source of truth) eliminates the bug class outright. Otherwise, keep a permanent test only when all three hold:
+   - **Real harm, core contract, or repeat/live-user bug:** Breaking this guarantee would hurt users, corrupt/lose data, breach auth/privacy/security, break billing/entitlements, break migrations/file formats/public contracts, break a core user promise — or it fixes a bug that **came back a second time** after a prior fix or **hit real users in production**. *(For first-time one-off bugs on moving features or early UI flows: reproduce → fix the canonical owner → verify live at the real boundary → delete the temporary repro probe instead of pouring permanent test cement around moving parts.)*
    - **Survives UI & refactor churn:** It asserts stable behavior underneath or an end-to-end user outcome — never CSS layout, internal helper names, exact DOM structure, or brittle snapshots that shatter when you polish the UI.
    - **Non-redundant:** Don't stack overlapping unit tests on top of one clean contract or boundary test.
 2. **Three distinct evidence lanes (never mix them):**
    - **Temporary probes (delete when done):** One-off repro scripts, debug logs, diagnostic checks, scratch fixtures. Use freely; always remove before delivery.
    - **Durable guardrails (keep permanently — be selective):** Fast, refactor-proof tests protecting behavior underneath (auth, data safety, billing, serialization/exports, migrations, core state invariants, repeat or live-user behavior bugs, and a small set of critical end-to-end outcome checks).
-   - **Live boundary acceptance (don't automate taste):** Visual feel, layout polish, tactile UX, and live provider behavior belong to real app/preview inspection and human eyes — not brittle UI snapshot suites.
-3. **Simplify before testing:** Before writing a regression test or heavy mock layer, ask whether a cleaner canonical design (stronger types, schema validation, single source of truth) eliminates that class of bugs outright.
-4. **Tests are evidence, never product authority:** Never bend accepted product behavior around an obsolete test just to make CI green.
+   - **Live boundary acceptance (don't automate taste):** Visual feel, layout polish, tactile UX, marketing honesty, and live provider behavior belong to real app/preview inspection and human eyes — not brittle UI snapshot suites.
+3. **Tests are evidence, never product authority:** Never bend accepted product behavior around an obsolete test just to make CI green.
 
 ## Contrast example
 
-- **Narrow AI:** Edits 12 files horizontally, leaves docs stale, writes 9 brittle DOM/mock unit tests, quietly invents a fallback modal on a state conflict, reviews its own diff in the same chat, and reports *"Done — all tests pass!"*
-- **DevOS v5:** Anchors on the last commit, checks native capabilities first, updates the canonical living doc and aligns durable behavior tests upfront, proves the riskiest seam in one vertical slice, pauses and cycles back to `shape-and-crystallize` when a state conflict shifts UX, finishes the canonical fix cleanly, verifies the live rendered flow in preview, deletes its scratch probe, runs a clean-context reviewer pass, and hands over a tight PR awaiting your eyes.
+- **Narrow AI:** Edits 12 files horizontally, leaves docs stale, piles on hacks for 6 turns on a flaky test, writes 9 brittle DOM/mock unit tests, reviews its own diff in the same chat, and reports *"Done — all tests pass!"*
+- **DevOS v5:** Anchors on the last commit, checks native capabilities first, updates the canonical living doc and aligns durable behavior tests upfront, proves the riskiest seam in one vertical slice, stops and rethinks after two unclear failures (or cycles back to `shape-and-crystallize` if UX shifts), verifies live in preview, deletes its scratch probe, runs a clean-context reviewer pass, and hands over a tight PR awaiting your eyes.
 
 ## Anti-patterns to avoid
 
 - Diving into code before checking the baseline, native capabilities, or aligning living docs and durable tests when behavior changes.
 - Building wide across many files before proving the riskiest seam in one end-to-end slice.
+- Spiraling on patches after two failed attempts with no clear cause instead of reverting clutter and rethinking from scratch.
 - Silently inventing UX or bolting on workarounds instead of fixing the canonical owner or looping back to shaping.
-- Writing coverage-theater tests, brittle UI snapshots, or permanent regression cement for one-off bugs on moving UI — or conversely letting a core-contract or repeat bug stay unguarded.
-- Leaving behind scratch probes, stale docs, obsolete tests, or unasked static Crystal files.
+- Writing coverage-theater tests, brittle UI snapshots, or permanent regression cement for one-off bugs on moving UI — or letting a core-contract, live-user, or repeat bug stay unguarded.
+- Publishing marketing or external copy whose claims haven't been checked against live working reality and seen by a real human.
+- Leaving behind scratch probes, stale docs, obsolete tests, or static Crystal clutter files in Git.
 - Blindly retrying an interrupted push, deploy, or external mutation without verifying actual state first.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "development-os",
-  "version": "5.1.2",
+  "version": "5.2.0",
   "description": "Lean, portable product-and-engineering brain: session spine, personal counterpart, shape & crystallize, and truth-first lean execution.",
   "author": {
     "name": "Cameron Locke",
