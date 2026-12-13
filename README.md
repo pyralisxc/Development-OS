@@ -20,6 +20,35 @@ Development OS is universal; the human using it is not.
 - **Your Personal Counterpart** lives privately in your host's native personal layer (Antigravity custom skill / global rule, `~/.agents/` or `~/.claude/`, or ChatGPT personal instructions) — never committed into public `Development-OS` or shared team repos by accident.
 - **Project truth** stays inside each project's own repository (`AGENTS.md`, source code, living docs, native issue tracker).
 
+## Install & download (Plugin)
+
+Development OS v5 is packaged as a lightweight, toggleable plugin (`plugin.json` + `.codex-plugin/plugin.json` + `skills/`).
+
+### Direct download (GitHub Releases)
+- **Latest release page:** [github.com/pyralisxc/Development-OS/releases/latest](https://github.com/pyralisxc/Development-OS/releases/latest)
+- **Full plugin bundle (recommended):** `development-os-plugin-v5.0.0.zip` (contains `plugin.json`, `.codex-plugin/plugin.json`, `assets/`, and all 4 `skills/`)
+- **Skills-only bundle:** `agent-development-skills-v5.0.0.zip` (contains the 4 `skills/` folders + `README.md`)
+- **Individual skills:** `development-os-v5.0.0.zip`, `personal-profile-v5.0.0.zip`, `shape-and-crystallize-v5.0.0.zip`, `lean-execution-v5.0.0.zip`
+
+### Install by host
+- **Antigravity (Desktop / Web / CLI):**
+  - **Customizations UI:** Open **Customizations → Plugins**, add/install from `https://github.com/pyralisxc/Development-OS` (or import `development-os-plugin-v5.0.0.zip`).
+  - **Antigravity CLI:**
+    ```bash
+    agy plugin install https://github.com/pyralisxc/Development-OS
+    ```
+  - **Manual folder install:** Unzip `development-os-plugin-v5.0.0.zip` into your Antigravity plugins directory (e.g., `~/.gemini/config/plugins/development-os/` or `<repo>/.agents/plugins/development-os/`).
+  - *Avoid duplicates:* If you previously saved any of the 4 skills as standalone custom skills, remove the standalone copies so the plugin is the single source of truth.
+- **ChatGPT / Codex:**
+  - **Marketplace sync:** Register `pyralisxc/Development-OS` (`main`) as a plugin marketplace source (uses `.agents/plugins/marketplace.json`) and refresh to pull updates from `main`.
+  - **ZIP upload:** Download `development-os-plugin-v5.0.0.zip` from the latest GitHub Release.
+- **Claude Code / Cursor / other `agentskills.io` hosts:**
+  - Download `agent-development-skills-v5.0.0.zip` and extract the 4 skill folders into your host's global skills directory (for example `~/.agents/skills/` or `~/.claude/skills/`).
+
+### First step after installing
+Start a conversation and say:
+> *"Get to know me and set up my Personal Counterpart for Development OS."*
+
 ## Repo context vs. runtime skills
 
 - **`skills/`** contains *only* what agents actually load at runtime — kept ruthlessly crisp and plain-English.

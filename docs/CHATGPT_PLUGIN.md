@@ -29,6 +29,13 @@ The repository root is the portable plugin package:
 
 Maintainer docs (`docs/V5_EVOLUTION.md`) and `evals/` live in the repository and are not loaded as runtime skill bodies.
 
+## Install & download
+
+- **Direct GitHub Release ZIPs:** Download `development-os-plugin-v5.0.0.zip` (full plugin bundle) or `agent-development-skills-v5.0.0.zip` (skills-only bundle) from [Releases](https://github.com/pyralisxc/Development-OS/releases/latest).
+- **Antigravity:** Install `https://github.com/pyralisxc/Development-OS` via **Customizations → Plugins** or `agy plugin install https://github.com/pyralisxc/Development-OS`, or extract `development-os-plugin-v5.0.0.zip` into your Antigravity `plugins/` directory. Remove any standalone copies of the 4 skills so they do not shadow the plugin.
+- **ChatGPT / Codex:** Register `pyralisxc/Development-OS` (`main`) via `.agents/plugins/marketplace.json`, or upload `development-os-plugin-v5.0.0.zip` from GitHub Releases.
+- **Other `agentskills.io` hosts (Claude Code, Cursor, etc.):** Extract the 4 folders from `agent-development-skills-v5.0.0.zip` into your global skills directory (`~/.agents/skills/` or `~/.claude/skills/`).
+
 ## Verification & release acceptance
 
 - `npm run verify` validates skill frontmatter, local reference links, version parity across `package.json`, `package-lock.json`, and plugin manifests, branding assets, and fail-closed eval schemas.
