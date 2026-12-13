@@ -45,18 +45,38 @@ async function main() {
   const pluginRoot = path.join(output, `development-os-plugin-v${version}`);
   await fs.mkdir(pluginRoot, { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'plugin.json'), path.join(pluginRoot, 'plugin.json'));
+  await fs.copyFile(path.join(repoRoot, 'hooks.json'), path.join(pluginRoot, 'hooks.json'));
   await fs.copyFile(path.join(repoRoot, 'README.md'), path.join(pluginRoot, 'README.md'));
   await fs.copyFile(path.join(repoRoot, 'LICENSE'), path.join(pluginRoot, 'LICENSE'));
   await fs.copyFile(path.join(repoRoot, 'PRIVACY.md'), path.join(pluginRoot, 'PRIVACY.md'));
   await fs.copyFile(path.join(repoRoot, 'TERMS.md'), path.join(pluginRoot, 'TERMS.md'));
   await fs.cp(path.join(repoRoot, '.antigravity-plugin'), path.join(pluginRoot, '.antigravity-plugin'), { recursive: true });
+  await fs.cp(path.join(repoRoot, '.claude-plugin'), path.join(pluginRoot, '.claude-plugin'), { recursive: true });
   await fs.cp(path.join(repoRoot, '.codex-plugin'), path.join(pluginRoot, '.codex-plugin'), { recursive: true });
   await fs.cp(path.join(repoRoot, '.agents'), path.join(pluginRoot, '.agents'), { recursive: true });
   await fs.cp(path.join(repoRoot, 'assets'), path.join(pluginRoot, 'assets'), { recursive: true });
+  await fs.cp(path.join(repoRoot, 'rules'), path.join(pluginRoot, 'rules'), { recursive: true });
+  await fs.cp(path.join(repoRoot, 'hooks'), path.join(pluginRoot, 'hooks'), { recursive: true });
   await fs.cp(skillsRoot, path.join(pluginRoot, 'skills'), { recursive: true });
   await fs.mkdir(path.join(pluginRoot, 'docs'), { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'docs', 'CHATGPT_PLUGIN.md'), path.join(pluginRoot, 'docs', 'CHATGPT_PLUGIN.md'));
   await zipDirectory(pluginRoot, path.join(output, `development-os-plugin-v${version}.zip`), path.basename(pluginRoot));
+
+  // OpenAI Public Plugin Directory skills-only ZIP (excludes shell hooks per OpenAI web-directory guidelines)
+  const openaiRoot = path.join(output, `development-os-openai-directory-v${version}`);
+  await fs.mkdir(openaiRoot, { recursive: true });
+  await fs.copyFile(path.join(repoRoot, 'plugin.json'), path.join(openaiRoot, 'plugin.json'));
+  await fs.copyFile(path.join(repoRoot, 'README.md'), path.join(openaiRoot, 'README.md'));
+  await fs.copyFile(path.join(repoRoot, 'LICENSE'), path.join(openaiRoot, 'LICENSE'));
+  await fs.copyFile(path.join(repoRoot, 'PRIVACY.md'), path.join(openaiRoot, 'PRIVACY.md'));
+  await fs.copyFile(path.join(repoRoot, 'TERMS.md'), path.join(openaiRoot, 'TERMS.md'));
+  await fs.cp(path.join(repoRoot, '.codex-plugin'), path.join(openaiRoot, '.codex-plugin'), { recursive: true });
+  await fs.cp(path.join(repoRoot, '.agents'), path.join(openaiRoot, '.agents'), { recursive: true });
+  await fs.cp(path.join(repoRoot, 'assets'), path.join(openaiRoot, 'assets'), { recursive: true });
+  await fs.cp(skillsRoot, path.join(openaiRoot, 'skills'), { recursive: true });
+  await fs.mkdir(path.join(openaiRoot, 'docs'), { recursive: true });
+  await fs.copyFile(path.join(repoRoot, 'docs', 'CHATGPT_PLUGIN.md'), path.join(openaiRoot, 'docs', 'CHATGPT_PLUGIN.md'));
+  await zipDirectory(openaiRoot, path.join(output, `development-os-openai-directory-v${version}.zip`), path.basename(openaiRoot));
 
   console.log(output);
 }

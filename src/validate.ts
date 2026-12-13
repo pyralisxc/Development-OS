@@ -203,6 +203,39 @@ export async function validateRepository(): Promise<{ version: string; activatio
   }
   if (!agyPlugin.license) throw new Error('Antigravity plugin manifest requires license');
 
+  const claudePlugin = JSON.parse(await fs.readFile(path.join(repoRoot, '.claude-plugin', 'plugin.json'), 'utf8')) as {
+    name?: string;
+    version?: string;
+    description?: string;
+    license?: string;
+  };
+  if (claudePlugin.name !== 'development-os') throw new Error('Claude Code plugin name must be development-os');
+  if (claudePlugin.version !== version) throw new Error('Claude Code plugin version must match package version');
+  if (!claudePlugin.description || claudePlugin.description.length < 20) throw new Error('Claude Code plugin manifest requires description');
+  if (!claudePlugin.license) throw new Error('Claude Code plugin manifest requires license');
+
+  const alwaysOnSpine = await fs.readFile(path.join(repoRoot, 'rules', 'AGENTS.md'), 'utf8');
+  if (alwaysOnSpine.trim().length < 100 || !alwaysOnSpine.includes('`development-os`')) {
+    throw new Error('rules/AGENTS.md must provide the compact always-on Development OS routing spine');
+  }
+
+  const agyHooks = JSON.parse(await fs.readFile(path.join(repoRoot, 'hooks.json'), 'utf8')) as Record<string, { SessionStart?: Array<{ command?: string }> }>;
+  const agySessionStart = agyHooks['devos-session-start']?.SessionStart;
+  if (!Array.isArray(agySessionStart) || agySessionStart.length < 1 || !agySessionStart[0]?.command?.includes('session-start.mjs')) {
+    throw new Error('hooks.json must declare a devos-session-start SessionStart handler invoking session-start.mjs');
+  }
+
+  const claudeHooks = JSON.parse(await fs.readFile(path.join(repoRoot, 'hooks', 'hooks.json'), 'utf8')) as {
+    hooks?: { SessionStart?: Array<{ hooks?: Array<{ command?: string }> }> };
+  };
+  const claudeSessionStart = claudeHooks.hooks?.SessionStart?.[0]?.hooks?.[0]?.command;
+  if (!claudeSessionStart || !claudeSessionStart.includes('session-start.mjs')) {
+    throw new Error('hooks/hooks.json must declare a Claude Code SessionStart handler invoking session-start.mjs');
+  }
+
+  const hookScriptExists = await fs.stat(path.join(repoRoot, 'hooks', 'session-start.mjs')).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
+  if (!hookScriptExists) throw new Error('hooks/session-start.mjs is required');
+
   for (const requiredDoc of ['LICENSE', 'PRIVACY.md', 'TERMS.md']) {
     const exists = await fs.stat(path.join(repoRoot, requiredDoc)).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
     if (!exists) throw new Error(`${requiredDoc} is required for public plugin distribution`);

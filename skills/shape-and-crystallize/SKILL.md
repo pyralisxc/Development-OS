@@ -1,6 +1,6 @@
 ---
 name: shape-and-crystallize
-description: "Use with Development OS before building (or when execution hits a product/flow snag) whenever experience, user flow, design, workflow/setup, marketing promise, or architecture is unsettled. Walks live reality, protects the creator's spark, pushes back through divergence and battle-testing, surfaces user-steerable levers, and outputs an actionable Crystal handoff. Not for routine established bug fixes."
+description: "ALWAYS load with Development OS before building (or when execution hits a product/flow snag) whenever experience, user flow, design, workflow/setup, marketing promise, or architecture is unsettled. Walks live reality, protects the creator's spark, pushes back through divergence, outsider gut-check, and battle-testing, surfaces user-steerable levers, and outputs an actionable Crystal handoff. Not for routine established bug fixes."
 ---
 
 # Shape & Crystallize
@@ -64,7 +64,7 @@ Context alone isn't enough — shaping completes by compressing into an **action
 
 **In conversation by default — no physical file clutter:** Present the Crystal directly in the conversation (or via your host's native plan/preview view). **Do NOT write a physical `.md` handoff or spec file to disk unless the user explicitly asks for one** (or a separate-agent transfer genuinely requires a file). Once shipped, reconcile only durable product truth into the repo's existing living docs so static specs never drift stale.
 
-**`Ready` is alignment, not build permission.** Confirm build authorization via `development-os` before mutating.
+**`Ready` is alignment, not build permission.** Confirm build authorization via `development-os` before mutating, and include the connector-sectioned **Run Receipt** at the Crystallization checkpoint per the user's Personal Counterpart cadence.
 
 ## Closed-loop re-entry (when execution falters)
 

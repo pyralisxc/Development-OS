@@ -1,6 +1,6 @@
 ---
 name: lean-execution
-description: "Use with Development OS to execute an authorized change — from a Build Crystal, a Playbook/SOP Crystal, or a routine established bug fix — across code, design, workflows, setups, or marketing. Aligns workspace truth first (docs and durable behavior tests before mechanics), proves one vertical slice early, verifies at the real boundary, and loops back to shaping if reality fights back. Not for audits or unsettled product ideas."
+description: "ALWAYS load with Development OS before executing an authorized change — from a Build Crystal, a Playbook/SOP Crystal, or a routine established bug fix — across code, design, workflows, setups, or marketing. Checks native capabilities first, aligns workspace truth before mechanics, proves one vertical slice early, preserves mutation integrity, verifies at the real boundary, and loops back to shaping if reality fights back. Not for audits or unsettled product ideas."
 ---
 
 # Lean Execution
@@ -15,10 +15,11 @@ Lean Execution carries **any crystallized handoff** into reality — a **Build C
 
 Follow this sequence cleanly. Compress steps that don't apply (for example, a pure internal refactor or typo fix won't need doc updates), never skip real-boundary proof.
 
-### 1. Anchor & Baseline *(trust the last save)*
+### 1. Anchor & Baseline *(trust the last save + native-first check)*
 - Confirm exact authorization via `development-os` and anchor on the Crystal (or established bug contract).
 - Verify the known-good saved state (git branch/head, staging/live environment, or current workflow) as your recoverable baseline.
 - Read repo-local rules (`AGENTS.md`, build/test commands, delivery policy) once and map 3–5 concrete moves using your host's native checklist/plan view, naming the **canonical owner** for each move.
+- **Native-capability check at external boundaries:** Before writing custom wrappers, scripts, or abstractions touching an external platform (GitHub, Vercel, Supabase, Clerk, Stripe, Drive, or the AI host), inspect the provider's native capability first and prefer the smallest native primitive that preserves the guarantee — without provider worship or unnecessary lock-in.
 
 ### 2. Align Workspace Truth First *(kill drift upfront)*
 Because the last save is recoverable, make your active working space **speak the intended truth first**, then line up the underlying mechanics to match:
@@ -44,12 +45,14 @@ Because the last save is recoverable, make your active working space **speak the
   - If verification catches a **product/feel defect** (built to the Crystal, yet feels wrong, clunky, or breaks an assumption) → **loop back to `shape-and-crystallize`** for just the affected slice.
 - **Prune ruthlessly:** delete all temporary probes, debug scripts, and scratch fixtures; retire superseded code paths in scope; confirm nothing added needless complexity.
 
-### 6. Fresh-Eyes Audit & Gated Delivery
+### 6. Fresh-Eyes Audit, Mutation Integrity & Gated Delivery
 - Step back and inspect the **built artifact as a whole** against the Crystal and Project Soul:
   - Does it carry the intended **spark**, with zero *"oh don't look over there yet"* corners? If anything falls short, loop back before delivering.
-  - After any external/provider write (git push, PR, deploy, migration, publish), **verify the real target state via readback** — never blindly replay an interrupted or ambiguous write.
+- **Mutation integrity & read-before-replay:**
+  - Distinguish local state from published remote authority; never claim a push, PR, deploy, publish, or external mutation succeeded until authoritative remote state moved.
+  - After any interrupted, timed-out, or ambiguous external write, **inspect authoritative remote state before replaying** so you never duplicate or clobber records; if a multi-effect write partially landed, report it honestly as **partial** (neither zero nor complete) and reconcile before retrying.
 - Deliver one cohesive candidate through the **project's native delivery path** and **keep human acceptance separate from production/public promotion** (such as merging to production/main, publishing live, or destructive ops).
-- Hand back a concise delivery summary: *what changed, exact real-boundary proof, any remaining risk, and what awaits human eyes or approval*.
+- Hand back a concise delivery summary (*what changed, exact real-boundary proof, any remaining risk, and what awaits human eyes or approval*) plus the connector-sectioned **Run Receipt** (honoring the user's Personal Counterpart cadence).
 
 ## Evidence & testing guidelines *(heavy hand on bloat, zero weak safety)*
 
