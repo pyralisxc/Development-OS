@@ -43,7 +43,7 @@ async function main() {
     console.log(JSON.stringify(result, null, 2));
     return;
   }
-  throw new Error('usage: devos <validate [--release --tag vX.Y.Z] | run activation|behavior|trajectory|productive [--provider openai] [--scenario id]>');
+  throw new Error('usage: goby <validate [--release --tag vX.Y.Z] | run activation|behavior|trajectory|productive [--provider openai] [--scenario id]>');
 }
 
 main().catch(error => {

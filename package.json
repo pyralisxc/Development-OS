@@ -1,10 +1,10 @@
 {
-  "name": "development-os",
-  "version": "5.2.2",
+  "name": "pyralis-goby",
+  "version": "6.0.0",
   "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "Canonical source and evaluation harness for Development OS skills.",
+  "description": "Canonical source and evaluation harness for Goby by Pyralis skills.",
   "engines": {
     "node": ">=22"
   },

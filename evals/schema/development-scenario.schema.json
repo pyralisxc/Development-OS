@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Development OS behavioral or trajectory scenario",
+  "title": "Goby by Pyralis behavioral or trajectory scenario",
   "oneOf": [
     { "$ref": "#/$defs/behavior" },
     { "$ref": "#/$defs/trajectory" }

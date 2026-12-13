@@ -1,5 +1,5 @@
 {
-  "devos-session-start": {
+  "goby-session-start": {
     "SessionStart": [
       {
         "type": "command",

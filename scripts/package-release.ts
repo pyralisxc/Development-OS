@@ -5,7 +5,7 @@ import { repoRoot, skillsRoot } from '../src/harness/paths.js';
 import { packageVersion } from '../src/version.js';
 
 const output = path.join(repoRoot, 'artifacts', 'release');
-const skills = ['development-os', 'personal-profile', 'shape-and-crystallize', 'lean-execution'];
+const skills = ['goby', 'personal-counterpart', 'shape-and-crystallize', 'build-and-verify'];
 
 async function zipDirectory(source: string, destination: string, archiveRoot: string): Promise<void> {
   const files: Record<string, Uint8Array> = {};
@@ -36,13 +36,13 @@ async function main() {
     await zipDirectory(path.join(skillsRoot, skill), path.join(output, `${skill}-v${version}.zip`), skill);
   }
 
-  const bundleRoot = path.join(output, `agent-development-skills-v${version}`);
+  const bundleRoot = path.join(output, `goby-skills-v${version}`);
   await fs.mkdir(bundleRoot, { recursive: true });
   for (const skill of skills) await fs.cp(path.join(skillsRoot, skill), path.join(bundleRoot, skill), { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'README.md'), path.join(bundleRoot, 'README.md'));
-  await zipDirectory(bundleRoot, path.join(output, `agent-development-skills-v${version}.zip`), path.basename(bundleRoot));
+  await zipDirectory(bundleRoot, path.join(output, `goby-skills-v${version}.zip`), path.basename(bundleRoot));
 
-  const pluginRoot = path.join(output, `development-os-plugin-v${version}`);
+  const pluginRoot = path.join(output, `pyralis-goby-plugin-v${version}`);
   await fs.mkdir(pluginRoot, { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'plugin.json'), path.join(pluginRoot, 'plugin.json'));
   await fs.copyFile(path.join(repoRoot, 'hooks.json'), path.join(pluginRoot, 'hooks.json'));
@@ -60,10 +60,10 @@ async function main() {
   await fs.cp(skillsRoot, path.join(pluginRoot, 'skills'), { recursive: true });
   await fs.mkdir(path.join(pluginRoot, 'docs'), { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'docs', 'CHATGPT_PLUGIN.md'), path.join(pluginRoot, 'docs', 'CHATGPT_PLUGIN.md'));
-  await zipDirectory(pluginRoot, path.join(output, `development-os-plugin-v${version}.zip`), path.basename(pluginRoot));
+  await zipDirectory(pluginRoot, path.join(output, `pyralis-goby-plugin-v${version}.zip`), path.basename(pluginRoot));
 
   // OpenAI Public Plugin Directory skills-only ZIP (excludes shell hooks per OpenAI web-directory guidelines)
-  const openaiRoot = path.join(output, `development-os-openai-directory-v${version}`);
+  const openaiRoot = path.join(output, `pyralis-goby-openai-directory-v${version}`);
   await fs.mkdir(openaiRoot, { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'plugin.json'), path.join(openaiRoot, 'plugin.json'));
   await fs.copyFile(path.join(repoRoot, 'README.md'), path.join(openaiRoot, 'README.md'));
@@ -76,7 +76,7 @@ async function main() {
   await fs.cp(skillsRoot, path.join(openaiRoot, 'skills'), { recursive: true });
   await fs.mkdir(path.join(openaiRoot, 'docs'), { recursive: true });
   await fs.copyFile(path.join(repoRoot, 'docs', 'CHATGPT_PLUGIN.md'), path.join(openaiRoot, 'docs', 'CHATGPT_PLUGIN.md'));
-  await zipDirectory(openaiRoot, path.join(output, `development-os-openai-directory-v${version}.zip`), path.basename(openaiRoot));
+  await zipDirectory(openaiRoot, path.join(output, `pyralis-goby-openai-directory-v${version}.zip`), path.basename(openaiRoot));
 
   console.log(output);
 }

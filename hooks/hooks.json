@@ -1,5 +1,5 @@
 {
-  "description": "Development OS session-start activation and post-compaction re-anchoring",
+  "description": "Goby by Pyralis session-start activation and post-compaction re-anchoring",
   "hooks": {
     "SessionStart": [
       {

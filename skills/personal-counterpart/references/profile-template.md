@@ -2,7 +2,7 @@
 
 Last updated: <YYYY-MM-DD>
 
-> Loose example shape — adapt headings to match the user's own voice and omit anything that didn't come up naturally. Use alongside `development-os`. Keep each project's **Project Soul** and project-specific stack inside that project, not here. Never store secrets or credentials here.
+> Loose example shape — adapt headings to match the user's own voice and omit anything that didn't come up naturally. Use alongside `goby`. Keep each project's **Project Soul** and project-specific stack inside that project, not here. Never store secrets or credentials here.
 
 ## Who I am & what matters right now
 - **Who I am:** <e.g., solo founder, designer, indie builder, staff engineer>
@@ -26,10 +26,10 @@ Last updated: <YYYY-MM-DD>
 - <Real consequence or competing pull #1 — written in the user's own framing>
 - <Real consequence or competing pull #2>
 
-## Collaboration rhythm & DevOS knobs
+## Collaboration rhythm & Goby knobs
 *Host gates and native handoff surfaces always win — this profile can narrow scope or surfaces, never widen authority.*
 
-- **DevOS activation anchor:** For substantive product, design, workflow, marketing, or engineering work, load `development-os` first (`shape-and-crystallize` before building unsettled work; `lean-execution` when executing authorized changes). Skip for quick factual lookups or casual chat.
+- **Goby activation anchor:** For substantive product, design, workflow, marketing, or engineering work, load `goby` first (`shape-and-crystallize` before building unsettled work; `build-and-verify` when executing authorized changes). Skip for quick factual lookups or casual chat.
 - **Run Receipt cadence:** <`checkpoints & completions` *(default)* | `every working turn` | `only when asked`>
 - **Human handoff depth:** <`step-by-step` *(default)* | `compact pointers`>
 - **Testing bar:** <`default (clean design first; permanent behavior tests for core contracts, live-user bugs, or repeat bugs)` | stricter per user preference>
@@ -43,4 +43,4 @@ Last updated: <YYYY-MM-DD>
 | Surface / Connector | What lives there | What it lets us do |
 |---|---|---|
 | <e.g., GitHub (`username`)> | <Active repos & code truth> | <Inspect live code, PRs, and issues directly> |
-| <e.g., Docs / Drive> | <Cross-project direction or notes> | <Read or reconcile durable checkpoints> |
+| <e.g., Docs / Storage> | <Cross-project direction or notes> | <Read or reconcile durable checkpoints> |

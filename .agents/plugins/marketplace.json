@@ -1,11 +1,11 @@
 {
-  "name": "development-os",
+  "name": "pyralis-goby",
   "interface": {
-    "displayName": "Development OS"
+    "displayName": "Goby by Pyralis"
   },
   "plugins": [
     {
-      "name": "development-os",
+      "name": "pyralis-goby",
       "pluginId": "plugins_6aae440b265c8191be7fec056298bb3c",
       "source": {
         "source": "local",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Development OS host acceptance scenario",
+  "title": "Goby by Pyralis host acceptance scenario",
   "type": "object",
   "required": [
     "id",

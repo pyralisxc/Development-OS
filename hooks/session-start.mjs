@@ -19,7 +19,7 @@ function loadAnchorText() {
   try {
     return readFileSync(spinePath, 'utf8').trim();
   } catch {
-    return 'Development OS is active. Load `development-os` first for product, design, workflow, marketing, or engineering work.';
+    return 'Goby by Pyralis is active. Load `goby` first for product, design, workflow, marketing, or engineering work.';
   }
 }
 
