@@ -37,7 +37,7 @@ Development OS v5.2 is packaged as a single universal plugin (`.antigravity-plug
 - **Full multi-host plugin bundle (Claude / Claude Code / Antigravity / Codex desktop):** `development-os-plugin-v<version>.zip` (includes `.claude-plugin/`, `.antigravity-plugin/`, `.codex-plugin/`, `plugin.json`, `rules/AGENTS.md`, `hooks.json`, `hooks/`, `assets/`, legal docs, and all 4 `skills/`)
 - **OpenAI Public Directory bundle (ChatGPT web skills-only upload):** `development-os-openai-directory-v<version>.zip` (strict skills-only ZIP without shell hooks, compliant with OpenAI Public Plugin Directory submission guidelines)
 - **Skills-only bundle:** `agent-development-skills-v<version>.zip` (contains the 4 `skills/` folders + `README.md`)
-- **Individual skills:** `development-os-v<version>.zip`, `personal-profile-v<version>.zip`, `shape-and-crystallize-v<version>.zip`, `lean-execution-v<version>.zip`
+- **1-by-1 skill upload set (install all 4 together — never standalone):** `development-os-v<version>.zip`, `personal-profile-v<version>.zip`, `shape-and-crystallize-v<version>.zip`, `lean-execution-v<version>.zip` *(only for hosts that require uploading one skill ZIP at a time; companion skills depend on `development-os` for the safety floor, stop points, and playbooks)*
 
 ### Install by host
 - **Any `agentskills.io` / `skills.sh` host (40+ agents — instant):**

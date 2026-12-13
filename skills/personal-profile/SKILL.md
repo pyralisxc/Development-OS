@@ -5,7 +5,7 @@ description: "ALWAYS load when the user wants to get to know each other, set up 
 
 # Personal Profile
 
-*If `development-os` isn't already active in this session, load it alongside this skill.*
+*Requires `development-os` loaded alongside this skill.*
 
 Development OS separates three layers cleanly — keep them distinct:
 - **Universal DevOS** — universal product and engineering craft plus smart defaults.
@@ -69,5 +69,6 @@ Save the Personal Counterpart where the user's host loads personal instructions 
 A great Personal Counterpart stays short and true to *today*, not a diary of every past conversation.
 
 - When real work reveals a durable preference, recurring friction where the user had to repeat themselves or rescue the workflow, a priority shift, a workflow-knob tweak, or a partner-role change, offer a small targeted edit to the Personal Counterpart.
+- **Upgrading older saved profiles (pre-5.2):** When loading a saved profile that uses retired or missing knobs, map them cleanly onto the current 4 personal knobs (set missing **Run Receipt cadence** to `checkpoints & completions`, map retired `lightweight` review to `on substantial work`, and defer Crystal storage and authority gates to the host) and offer a quick targeted update so stale lines don't drift.
 - Replace or retire outdated lines instead of appending endlessly. Aim to keep the whole profile scannable in under a minute.
 - Keep personal identity, *this* host's partner role, and your 4 workflow knobs here; keep universal craft in `development-os` and each project's 3-line Project Soul & setup inside its own canonical home.

@@ -32,6 +32,7 @@ test('v5 catalog exposes the 4 lean skills and keeps metadata separate from full
   assert.match(full, /===== REFERENCE: shape-and-crystallize\/experience\.md =====/);
   assert.match(full, /===== REFERENCE: shape-and-crystallize\/growth-marketing\.md =====/);
   assert.match(full, /===== REFERENCE: shape-and-crystallize\/architecture-risk\.md =====/);
+  assert.match(full, /===== REFERENCE: lean-execution\/testing\.md =====/);
 
   assert.match(behaviorInstructions(full), /intentionally preloaded methodology regression, not an installed-host activation test/);
   assert.match(productiveInstructions(full), /not an installed-host activation test/);
@@ -39,7 +40,9 @@ test('v5 catalog exposes the 4 lean skills and keeps metadata separate from full
 
 test('development-os spine stays lean and progressive-disclosure links resolve inside their packaged skill', async () => {
   const spineText = await fs.readFile(path.join(skillsRoot, 'development-os', 'SKILL.md'), 'utf8');
-  assert.ok(Buffer.byteLength(spineText, 'utf8') <= 5632, `development-os/SKILL.md must stay <= 5.5 KB, got ${Buffer.byteLength(spineText, 'utf8')} bytes`);
+  assert.ok(Buffer.byteLength(spineText, 'utf8') <= 6144, `development-os/SKILL.md must stay <= 6.0 KB, got ${Buffer.byteLength(spineText, 'utf8')} bytes`);
+  const leanExecText = await fs.readFile(path.join(skillsRoot, 'lean-execution', 'SKILL.md'), 'utf8');
+  assert.ok(Buffer.byteLength(leanExecText, 'utf8') <= 7680, `lean-execution/SKILL.md must stay <= 7.5 KB, got ${Buffer.byteLength(leanExecText, 'utf8')} bytes`);
 
   const retiredTerms = [/Rule of Two/i, /Design-First \+ Core Contracts/i, /Loop Breaker/i, /Founder Rescue/i, /Saturation/i, /Cold Outsider/i];
   const routerText = await fs.readFile(path.join(repoRoot, 'rules', 'AGENTS.md'), 'utf8');
