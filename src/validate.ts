@@ -142,6 +142,28 @@ export async function validateRepository(): Promise<{ version: string; activatio
     throw new Error('OpenAI branding asset paths must match between portable and compatibility manifests');
   }
 
+  const agyPlugin = JSON.parse(await fs.readFile(path.join(repoRoot, '.antigravity-plugin', 'plugin.json'), 'utf8')) as {
+    name?: string;
+    displayName?: string;
+    version?: string;
+    description?: string;
+    logo?: string;
+    suggestedPrompts?: string[];
+    license?: string;
+  };
+  if (agyPlugin.name !== 'development-os') throw new Error('Antigravity plugin name must be development-os');
+  if (!agyPlugin.displayName) throw new Error('Antigravity plugin manifest requires displayName');
+  if (agyPlugin.version !== version) throw new Error('Antigravity plugin version must match package version');
+  if (!agyPlugin.description || agyPlugin.description.length < 20) throw new Error('Antigravity plugin manifest requires description');
+  if (!agyPlugin.logo) throw new Error('Antigravity plugin manifest requires logo');
+  await validateSquareBrandAsset(agyPlugin.logo.startsWith('./') ? agyPlugin.logo : `./${agyPlugin.logo}`, '.antigravity-plugin/plugin.json logo');
+  if (!Array.isArray(agyPlugin.suggestedPrompts) || agyPlugin.suggestedPrompts.length < 1 || agyPlugin.suggestedPrompts.length > 3) {
+    throw new Error('Antigravity plugin manifest must declare 1 to 3 suggestedPrompts');
+  }
+  if (!agyPlugin.license) throw new Error('Antigravity plugin manifest requires license');
+  const licenseExists = await fs.stat(path.join(repoRoot, 'LICENSE')).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
+  if (!licenseExists) throw new Error('LICENSE file is required for public plugin distribution');
+
   for (const filename of ['.app.json', 'mcp.json', '.mcp.json']) {
     const exists = await fs.stat(path.join(repoRoot, filename)).then(() => true, () => false);
     if (exists) throw new Error(`${filename} is outside the lightweight Development OS plugin boundary`);

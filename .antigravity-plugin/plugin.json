@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "development-os",
+  "displayName": "Development OS",
+  "version": "5.0.1",
+  "description": "Lean, portable product-and-engineering brain: session spine, personal counterpart, shape & crystallize, and truth-first lean execution.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Get to know me and set up my Personal Counterpart for Development OS.",
+    "Use Development OS to shape and crystallize this feature or workflow before building.",
+    "Use Development OS to audit this project and walk through how it actually feels."
+  ],
+  "author": {
+    "name": "Cameron Locke",
+    "url": "https://github.com/pyralisxc/Development-OS"
+  },
+  "homepage": "https://github.com/pyralisxc/Development-OS",
+  "repository": "https://github.com/pyralisxc/Development-OS",
+  "license": "MIT",
+  "keywords": [
+    "software-development",
+    "development-os",
+    "product-shaping",
+    "personal-profile",
+    "lean-execution"
+  ]
+}

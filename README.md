@@ -22,32 +22,50 @@ Development OS is universal; the human using it is not.
 
 ## Install & download (Plugin)
 
-Development OS v5 is packaged as a lightweight, toggleable plugin (`plugin.json` + `.codex-plugin/plugin.json` + `skills/`).
+Development OS v5 is packaged as a lightweight, toggleable multi-host plugin (`.antigravity-plugin/plugin.json` + `.codex-plugin/plugin.json` + root `plugin.json` + `skills/`).
 
 ### Direct download (GitHub Releases)
 - **Latest release page:** [github.com/pyralisxc/Development-OS/releases/latest](https://github.com/pyralisxc/Development-OS/releases/latest)
-- **Full plugin bundle (recommended):** `development-os-plugin-v5.0.0.zip` (contains `plugin.json`, `.codex-plugin/plugin.json`, `assets/`, and all 4 `skills/`)
-- **Skills-only bundle:** `agent-development-skills-v5.0.0.zip` (contains the 4 `skills/` folders + `README.md`)
-- **Individual skills:** `development-os-v5.0.0.zip`, `personal-profile-v5.0.0.zip`, `shape-and-crystallize-v5.0.0.zip`, `lean-execution-v5.0.0.zip`
+- **Full plugin bundle (recommended):** `development-os-plugin-v<version>.zip` (contains `.antigravity-plugin/`, `.codex-plugin/`, root `plugin.json`, `assets/`, `README.md`, `LICENSE`, and all 4 `skills/`)
+- **Skills-only bundle:** `agent-development-skills-v<version>.zip` (contains the 4 `skills/` folders + `README.md`)
+- **Individual skills:** `development-os-v<version>.zip`, `personal-profile-v<version>.zip`, `shape-and-crystallize-v<version>.zip`, `lean-execution-v<version>.zip`
 
 ### Install by host
-- **Antigravity (Desktop / Web / CLI):**
-  - **Customizations UI:** Open **Customizations → Plugins**, add/install from `https://github.com/pyralisxc/Development-OS` (or import `development-os-plugin-v5.0.0.zip`).
+- **Any `agentskills.io` / `skills.sh` host (40+ agents — instant):**
+  ```bash
+  npx skills add pyralisxc/Development-OS
+  ```
+- **Google Antigravity (Desktop / Web / CLI):**
+  - **Marketplace / Customizations UI:** Open **Customizations → Plugins** (or install from `https://github.com/pyralisxc/Development-OS`).
   - **Antigravity CLI:**
     ```bash
     agy plugin install https://github.com/pyralisxc/Development-OS
     ```
-  - **Manual folder install:** Unzip `development-os-plugin-v5.0.0.zip` into your Antigravity plugins directory (e.g., `~/.gemini/config/plugins/development-os/` or `<repo>/.agents/plugins/development-os/`).
+  - **Manual folder install:** Unzip `development-os-plugin-v<version>.zip` into your Antigravity plugins directory (`~/.gemini/config/plugins/development-os/` or `<repo>/.agents/plugins/development-os/`).
   - *Avoid duplicates:* If you previously saved any of the 4 skills as standalone custom skills, remove the standalone copies so the plugin is the single source of truth.
 - **ChatGPT / Codex:**
   - **Marketplace sync:** Register `pyralisxc/Development-OS` (`main`) as a plugin marketplace source (uses `.agents/plugins/marketplace.json`) and refresh to pull updates from `main`.
-  - **ZIP upload:** Download `development-os-plugin-v5.0.0.zip` from the latest GitHub Release.
-- **Claude Code / Cursor / other `agentskills.io` hosts:**
-  - Download `agent-development-skills-v5.0.0.zip` and extract the 4 skill folders into your host's global skills directory (for example `~/.agents/skills/` or `~/.claude/skills/`).
+  - **ZIP upload / Directory:** Download `development-os-plugin-v<version>.zip` from the latest GitHub Release.
 
 ### First step after installing
 Start a conversation and say:
 > *"Get to know me and set up my Personal Counterpart for Development OS."*
+
+## How to update & release later
+
+1. **Edit skills on a branch** and test them in real work.
+2. **Bump the semantic version** (`MAJOR.MINOR.PATCH`) in `package.json`, `package-lock.json`, `plugin.json`, `.antigravity-plugin/plugin.json`, and `.codex-plugin/plugin.json` (so installed clients detect the update).
+3. **Verify & merge to `main`:** Run `npm run verify` locally (and `agy plugin validate ./Development-OS` if using Antigravity CLI), open a PR, and merge to `main`.
+4. **Tag & publish the GitHub Release:**
+   ```bash
+   git checkout main && git pull
+   git tag -a v<version> -m "Development OS v<version>"
+   git push origin v<version>
+   ```
+   GitHub Actions (`release.yml`) automatically verifies, builds all 6 `.zip` bundles, and publishes the new GitHub Release.
+   - **GitHub / Codex Marketplace / `npx skills` users:** receive updates automatically from `main` / the new release.
+   - **Google Antigravity Marketplace:** updates when Google refreshes from your repo/new release (or resubmit if required by partner intake).
+   - **OpenAI ChatGPT / Codex Directory:** directory listings are reviewed snapshots — upload the new `development-os-plugin-v<version>.zip` in OpenAI's submission portal when you want the directory listing updated.
 
 ## Repo context vs. runtime skills
 
