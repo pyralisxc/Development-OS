@@ -54,7 +54,7 @@ Compress the settled choices into an actionable **Crystal** shaped to the work:
 
 - *Done when:* a fresh builder could execute the Crystal without guessing UX, ownership, approver, or proof.
 
-**`Ready` is alignment, not build permission.** Confirm build authorization via `development-os` before mutating, and include the connector-sectioned Run Receipt at the Crystallization checkpoint per the user's Personal Counterpart cadence.
+**`Ready` is alignment, not build permission** — and directional agreement during `Explore` is never an explicit build target. Only advance past `Ready` automatically when the user gave an explicit build/verify target (e.g., *"take Slice 2 to verified Preview"*) and existing docs or plan survive `Challenge` with zero unresolved forks. When advancing through `Challenge` autonomously on any host, run an isolated outsider subagent when supported and always include a 2-line **Challenge note** in the Crystal or handoff *(strongest objection or alternative tested + why the plan still holds)*; if `Challenge` surfaces a real flaw, stronger alternative, or unsettled product call, drop back to collaboration immediately instead of advancing. Include the connector-sectioned Run Receipt per the user's Personal Counterpart cadence.
 
 ## Closed-loop re-entry (when execution falters)
 
