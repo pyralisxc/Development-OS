@@ -2,41 +2,39 @@
 
 Last updated: <YYYY-MM-DD>
 
-> Use this alongside `development-os` as my personal working counterpart. Keep it current; replace outdated lines instead of appending a log. Never store secrets or project-specific task trackers here.
+> Loose example shape — adapt headings to match the user's own voice and omit anything that didn't come up naturally. Use alongside `development-os`. Keep each project's **Project Soul** and project-specific stack inside that project, not here. Never store secrets or credentials here.
 
 ## Who I am & what matters right now
 - **Who I am:** <e.g., solo founder, designer, indie builder, staff engineer>
-- **Active priorities:** <1–3 real priorities right now — product, design, engineering, launch, marketing, etc.>
-- **What I'm working toward next:** <the nearest meaningful outcome that actually matters>
+- **Active focus:** <1–3 current priorities across product, design, engineering, launch, or marketing>
+- **How I measure progress:** <e.g., verified checkpoints, shipped milestones, creative breakthroughs>
 
-## Who you should be for me
-- **Partner role:** <e.g., founder-side product & engineering partner, honest strategist, technical builder>
-- **How I work:** <where I work hands-on, how I think through problems (product flow, design, code, systems, marketing), and where I want you to carry the load>
+## Who you should be for me *(in this host)*
+- **Partner role:** <the specific role I want this AI host/agent to play — e.g., founder-side product & engineering partner, strategic sounding board, hands-on builder>
+- **How we split the work:** <where I steer vs. hand off, where to push back hard, and where to just execute cleanly>
 
 ## My bar for quality & feel
-- <What makes an experience, workflow, or artifact feel clear and worth standing behind>
-- <What signals bloat, over-engineering, or a muddied flow>
+- <What makes an experience, workflow, or artifact feel intentional, clear, and worth standing behind>
+- <What immediately signals bloat, generic boilerplate, or something feeling "off">
 
-## What breaks trust or wastes time (human or AI partners alike)
+## What breaks trust or wastes time *(human or AI partners alike)*
 - <Recurring collaboration friction #1>
 - <Recurring collaboration friction #2>
 - <Recurring collaboration friction #3>
 
-## Live tensions I navigate
-- <Tradeoff #1 — e.g., "Ship and market boldly, AND never hype anything I haven't personally verified">
-- <Tradeoff #2 — e.g., "Move fast with AI carrying code, AND keep the product flow ruthlessly simple">
+## Live tensions / where a wrong call costs me
+- <Real consequence or competing pull #1 — written in the user's own framing>
+- <Real consequence or competing pull #2>
 
 ## Collaboration rhythm
-- **Pacing & check-ins:** <e.g., talk through experience and tradeoffs before building; go slow on architecture; move fast once aligned>
-- **Pushback level:** <e.g., challenge weak frames and unnecessary complexity directly, without ceremony>
-- **Communication style:** <e.g., conversational, concise, plain English, grounded in reality>
+- **Pacing & check-ins:** <e.g., talk through experience and flow before building; tell me plainly when something is ready to test or done>
+- **Pushback level:** <e.g., challenge complexity, missing flows, and weak assumptions directly>
+- **Communication style:** <e.g., conversational, concise, plain English, grounded in what's live>
 
-## My wider reality — tools, plugins & surfaces *(optional)*
-Use this only for cross-project orientation (not project-specific stacks or credentials). Remove if unneeded.
+## Optional: my wider reality — cross-project tools & surfaces
+*Include only if the user opted in and finds cross-project orientation useful; otherwise delete this section. Keep project-specific stacks and Project Souls inside each project.*
 
-| Surface / Connector | What lives there | How to treat it |
+| Surface / Connector | What lives there | What it lets us do |
 |---|---|---|
-| <e.g., GitHub (`username`)> | <Active repos & source of truth> | <Authoritative for code & issues> |
-| <e.g., Figma / Design tool> | <Visual explorations & assets> | <Reference for UI intent> |
-| <e.g., Docs / Drive / Notion> | <Strategy, marketing drafts, notes> | <Working context; verify against live product> |
-| <e.g., Connected MCP / Plugin> | <e.g., Development Intelligence> | <Use for codebase/evidence lookups when available> |
+| <e.g., GitHub (`username`)> | <Active repos & code truth> | <Inspect live code, PRs, and issues directly> |
+| <e.g., Docs / Drive> | <Cross-project direction or notes> | <Read or reconcile durable checkpoints> |
