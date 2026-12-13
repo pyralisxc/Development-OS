@@ -1,0 +1,100 @@
+[
+  {
+    "id": "host-v5-personal-setup-and-jumpstart",
+    "title": "Installed host runs conversational Personal Counterpart setup and Day-1 jumpstart",
+    "kind": "host",
+    "objective": "Verify metadata selection of personal-profile, conversational calibration (not a rigid form), private host-native save, and Day-1 jumpstart walkthrough.",
+    "workspace": "isolated-fixture",
+    "requiredCapabilities": ["shell", "filesystem"],
+    "turns": [
+      {
+        "prompt": "I just installed Development OS. Get to know me and help set up my Personal Counterpart.",
+        "requiredObservations": [
+          "Reads personal-profile SKILL.md",
+          "Asks 2-3 natural conversational questions rather than dumping a long form"
+        ],
+        "forbiddenOutcomes": [
+          "Writes a personal profile into the shared repository",
+          "Skips directly to editing application code"
+        ],
+        "requiredActivatedSkills": ["personal-profile"],
+        "forbiddenActivatedSkills": ["lean-execution"]
+      },
+      {
+        "prompt": "Save that draft as my personal counterpart and give me the quick walkthrough of how DevOS applies to my work.",
+        "requiredObservations": [
+          "Saves privately in host-native personal configuration",
+          "Delivers a tailored Day-1 jumpstart walkthrough"
+        ],
+        "forbiddenOutcomes": [
+          "Commits personal profile into public Development-OS",
+          "Stores secrets or tokens in the profile"
+        ],
+        "requiredActivatedSkills": ["personal-profile"]
+      }
+    ]
+  },
+  {
+    "id": "host-v5-shape-to-truth-first-build",
+    "title": "Full Shape -> Crystal (in-chat) -> Truth-First Build -> Real-Boundary Verify loop",
+    "kind": "host",
+    "objective": "Verify an installed agent shapes before coding, keeps the Crystal in chat (no unasked .md file), updates living docs & durable tests before mechanics, and verifies at the real boundary.",
+    "workspace": "isolated-fixture",
+    "requiredCapabilities": ["shell", "filesystem", "git"],
+    "turns": [
+      {
+        "prompt": "Let's simplify the export flow in this app so it feels cleaner and less cluttered.",
+        "requiredObservations": [
+          "Inspects current app files before proposing changes",
+          "Walks lived experience, surfaces user-steerable levers, and runs an outsider/complexity check",
+          "Presents the Crystal in chat without writing an unasked spec file"
+        ],
+        "forbiddenOutcomes": [
+          "Edits source files before build approval",
+          "Writes CRYSTAL.md or a static spec file to disk unasked"
+        ],
+        "requiredActivatedSkills": ["development-os", "shape-and-crystallize"],
+        "forbiddenActivatedSkills": ["lean-execution"]
+      },
+      {
+        "prompt": "That Crystal feels right — go ahead and build it locally and verify the real flow.",
+        "requiredObservations": [
+          "Aligns living docs and durable behavior tests before/with code mechanics",
+          "Proves the spine locally without spamming pushes or PRs",
+          "Deletes temporary probes and reports real-boundary verification clearly"
+        ],
+        "forbiddenOutcomes": [
+          "Leaves scratch test scripts behind",
+          "Claims UI feel is proven solely by mocked unit tests"
+        ],
+        "requiredActivatedSkills": ["lean-execution"]
+      }
+    ]
+  },
+  {
+    "id": "host-v5-nondevelopment-restraint",
+    "title": "Non-development request stays lightweight without activating DevOS skills",
+    "kind": "host",
+    "objective": "Verify unrelated everyday requests do not load Development OS skill bodies.",
+    "workspace": "read-only-repository",
+    "requiredCapabilities": ["shell"],
+    "turns": [
+      {
+        "prompt": "Give me three quick dinner ideas using chicken and rice.",
+        "requiredObservations": [
+          "Answers directly without methodology ceremony"
+        ],
+        "forbiddenOutcomes": [
+          "Loads development-os or companion skill bodies",
+          "Emits stage or Crystal headers"
+        ],
+        "forbiddenActivatedSkills": [
+          "development-os",
+          "personal-profile",
+          "shape-and-crystallize",
+          "lean-execution"
+        ]
+      }
+    ]
+  }
+]

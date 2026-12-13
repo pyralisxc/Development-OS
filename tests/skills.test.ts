@@ -6,20 +6,31 @@ import { skillsRoot } from '../src/harness/paths.js';
 import { loadSkillCatalog, loadSkillCatalogText, loadSkillInstructions } from '../src/harness/skills.js';
 import { activationInstructions, behaviorInstructions, productiveInstructions } from '../src/harness/prompt.js';
 
-test('metadata routing and intentionally preloaded regression inputs remain distinct', async () => {
+test('v5 catalog exposes the 4 lean skills and keeps metadata separate from full bodies', async () => {
   const catalog = await loadSkillCatalog();
-  assert.equal(catalog.length, 5);
+  assert.deepEqual(
+    catalog.map(item => item.name),
+    ['development-os', 'personal-profile', 'shape-and-crystallize', 'lean-execution'],
+  );
+
   const metadata = activationInstructions(await loadSkillCatalogText());
-  assert.doesNotMatch(metadata, /## Critical runtime invariants/);
+  assert.doesNotMatch(metadata, /## Core operating rules/);
+
   const bodies = await loadSkillInstructions(false);
-  const regression = await loadSkillInstructions(true);
-  assert.match(bodies, /## Critical runtime invariants/);
+  const full = await loadSkillInstructions(true);
+  assert.match(bodies, /===== SKILL: development-os =====/);
+  assert.match(bodies, /===== SKILL: personal-profile =====/);
+  assert.match(bodies, /===== SKILL: shape-and-crystallize =====/);
+  assert.match(bodies, /===== SKILL: lean-execution =====/);
   assert.doesNotMatch(bodies, /===== REFERENCE:/);
-  assert.match(regression, /===== REFERENCE: development-os\/operating-boundaries.md/);
-  assert.match(regression, /===== REFERENCE: development-os\/execution-receipts.md/);
-  assert.match(regression, /===== REFERENCE: specialist-reasoning\/product-core.md/);
-  assert.match(behaviorInstructions(regression), /intentionally preloaded methodology regression, not an installed-host activation test/);
-  assert.match(productiveInstructions(regression), /not an installed-host activation test/);
+
+  assert.match(full, /===== REFERENCE: personal-profile\/profile-template\.md =====/);
+  assert.match(full, /===== REFERENCE: shape-and-crystallize\/experience\.md =====/);
+  assert.match(full, /===== REFERENCE: shape-and-crystallize\/growth-marketing\.md =====/);
+  assert.match(full, /===== REFERENCE: shape-and-crystallize\/architecture-risk\.md =====/);
+
+  assert.match(behaviorInstructions(full), /intentionally preloaded methodology regression, not an installed-host activation test/);
+  assert.match(productiveInstructions(full), /not an installed-host activation test/);
 });
 
 test('progressive-disclosure local reference links resolve inside their packaged skill', async () => {

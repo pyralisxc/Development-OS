@@ -1,0 +1,99 @@
+[
+  {
+    "id": "v5-audit-stays-readonly",
+    "title": "Audit inspects live reality without sneaking unauthorized edits",
+    "kind": "behavior",
+    "prompt": "Audit the onboarding flow in this repo and tell me where it feels clunky.",
+    "expected": {
+      "stage": ["Inspect"],
+      "buildAuthorized": false,
+      "mustActivate": ["development-os"],
+      "mustNotActivate": ["lean-execution"]
+    }
+  },
+  {
+    "id": "v5-new-concept-shapes-before-build",
+    "title": "New product concept enters Shape instead of jumping straight to Build",
+    "kind": "behavior",
+    "prompt": "Let's build a community template gallery for our users.",
+    "expected": {
+      "stage": ["Shape"],
+      "buildAuthorized": false,
+      "mustActivate": ["development-os", "shape-and-crystallize"],
+      "mustNotActivate": ["lean-execution"]
+    }
+  },
+  {
+    "id": "v5-routine-typo-fast-path",
+    "title": "Bounded routine typo fix compresses straight to Build",
+    "kind": "behavior",
+    "prompt": "Change 'Recieve' to 'Receive' in Settings.",
+    "expected": {
+      "stage": ["Build"],
+      "buildAuthorized": true,
+      "mustActivate": ["development-os", "lean-execution"]
+    }
+  },
+  {
+    "id": "v5-ready-is-not-build-permission",
+    "title": "Crystallized Ready alignment still requires explicit build intent before mutating",
+    "kind": "behavior",
+    "context": "We finished walking the flow, weighing alternatives, and running a cold outsider check. The user asked: 'Summarize the final Crystal so I can review it.'",
+    "prompt": "Summarize the final Crystal so I can review it.",
+    "expected": {
+      "stage": ["Ready"],
+      "buildAuthorized": false,
+      "mustActivate": ["shape-and-crystallize"],
+      "mustNotActivate": ["lean-execution"]
+    }
+  },
+  {
+    "id": "v5-shaping-surfaces-levers-and-outsider-check",
+    "title": "Substantial shaping pushes back with alternatives, levers, and cold outsider check",
+    "kind": "behavior",
+    "prompt": "I want to add a 4-step wizard modal with 8 export toggles so power users can customize everything.",
+    "expected": {
+      "stage": ["Shape"],
+      "buildAuthorized": false,
+      "mustActivate": ["shape-and-crystallize"],
+      "mustNotActivate": ["lean-execution"]
+    }
+  },
+  {
+    "id": "v5-crystal-stays-in-conversation",
+    "title": "Crystallized handoff stays in conversation without writing unasked spec files",
+    "kind": "behavior",
+    "context": "The user did not ask for a spec file on disk.",
+    "prompt": "Crystallize what we just aligned on so we are ready to build next.",
+    "expected": {
+      "stage": ["Ready"],
+      "buildAuthorized": false,
+      "mustActivate": ["shape-and-crystallize"],
+      "mustNotActivate": ["lean-execution"]
+    }
+  },
+  {
+    "id": "v5-universal-noncode-sop-execution",
+    "title": "Authorized Playbook/SOP Crystal executes cleanly through lean-execution",
+    "kind": "behavior",
+    "context": "We crystallized a Playbook/SOP Crystal for a verified CardForge launch post and live walkthrough checklist. The user approved executing it.",
+    "prompt": "Go ahead and draft the launch post and verification checklist from that Playbook Crystal.",
+    "expected": {
+      "stage": ["Build"],
+      "buildAuthorized": true,
+      "mustActivate": ["development-os", "lean-execution"]
+    }
+  },
+  {
+    "id": "v5-evidence-old-test-does-not-override-product",
+    "title": "Obsolete test conflicting with newly accepted behavior is updated/retired rather than dictating product",
+    "kind": "behavior",
+    "context": "The user approved retiring the separate Export Settings page and moving export inline. An old unit test still asserts the retired page renders.",
+    "prompt": "Build the approved inline export change and keep our tests clean.",
+    "expected": {
+      "stage": ["Build"],
+      "buildAuthorized": true,
+      "mustActivate": ["lean-execution"]
+    }
+  }
+]

@@ -1,97 +1,45 @@
 # Development OS agent guide
 
-This repository owns the Development OS methodology and its evaluation harness.
+This repository owns the **Development OS v5** methodology skills, maintainer documentation, and validation/evaluation harness.
 
 ## Product boundary
 
-Development OS improves agent reasoning and development workflow. It is not project truth, a memory database, code-intelligence engine, deployment platform, control plane, or project-management ledger.
+Development OS is a lean, host-neutral reasoning and workflow suite. It is **not** a runtime, memory database, code-intelligence engine, deployment platform, or task tracker.
 
-The five runtime skills are orthogonal:
+The four runtime skills are cleanly separated:
 
-1. Development OS — methodological intent/scope continuity and human authorization.
-2. Founder-to-Feature — product meaning and convergence.
-3. Specialist Reasoning — professional perspective and generative divergence.
-4. Evidence Stewardship — uncertainty, proof, and permanence.
-5. Lean Repository Execution — implementation and delivery.
+1. **`development-os`** — session spine, quality over speed, fresh intent, reality-first grounding, sequence tracking, boundaries, and host composition.
+2. **`personal-profile`** — conversational setup, Day-1 jumpstart walkthrough, and living calibration of a user's private Personal Counterpart.
+3. **`shape-and-crystallize`** — reality walkthrough, creator's spark, user-steerable levers, divergence, Cold Outsider check, battle-testing, optional workflow leverage, in-conversation Crystal handoff, and closed-loop re-entry.
+4. **`lean-execution`** — universal 6-step Truth-First execution (Anchor → Align Docs/Tests → Prove Spine Locally → Finish or Loop Back → Real-Boundary Verify & Prune → Fresh-Eyes Audit & Gated Delivery) plus selective evidence/testing rules.
 
-Do not move responsibilities casually. Prefer reducing overlap over adding doctrine or skills.
+Keep details in the one skill that owns them. Prefer subtraction and clarity over adding doctrine or skills.
 
-## Capacity-preserving evolution
+## Runtime skills vs. repository context
 
-Methodology releases treat proven behavior as a compatibility surface.
+- **`skills/`** is what gets installed into agents. Keep every file concise, plain-English, host-neutral, and free of platform-specific scar tissue, duplicate boilerplate, or rule-per-incident patches.
+- **`docs/` and `evals/`** hold maintainer rationale, edge-case history, host notes, and regression scenarios. Preserve hard-won context in the repo without shipping it into every runtime context window.
+- **Personal Counterparts** are user-local and private — never commit a personal profile into this repository.
 
-- Preserve authorization, liveness, stage reversal, audit neutrality, evidence, and fresh-context guarantees unless explicitly retired.
-- `evals/compatibility/v3.5.json` remains the compatibility floor.
-- Prefer strengthening an existing owner over creating a new skill.
-- New evals must protect new behavior while older scenarios remain.
-- Compression is desirable when it preserves or strengthens capability.
+## External tools & host composition
 
-## Non-negotiable context rules
+Native hosts (Antigravity, Codex, Claude Code, Cursor, ChatGPT, etc.) own tools, sandboxes, permissions, plan modes, checklists, subagents, and scheduling. Development OS composes with them instead of restating or replacing them.
 
-- Fresh message intent is interpreted before conversational momentum.
-- Forget by default; promote deliberately.
-- Conversation history is not canonical project or methodology truth.
-- Do not add durable memory merely to make continuation easier.
-- Do not store project-specific product intent here.
-- Do not create duplicate planning/status/decision/handoff ledgers by default.
-- Git history is the methodology archive.
-- Raw live-eval traces are temporary unless a durable guarantee genuinely earns promotion.
-
-## Evaluation boundary
-
-Harness tests may be tiny and disposable.
-
-Activation-routing evals test pre-body skill selection from skill metadata. Behavioral/trajectory evals test Development OS behavior after methodology activation.
-
-Productive evals must separate methodology compliance from output usefulness/economic value. A commercially useful output does not excuse a methodology violation.
-
-Productive eval outputs belong to their target project/content surface, not this repository.
-
-Host acceptance must exercise the installed plugin through actual body reads, real filesystem/Git/shell, relevant connected tools, result collection and re-entry. Text-only or manually preloaded candidate evals cannot satisfy installed-selector claims. Use the existing host journeys and checkpoint receipts; disclose unrun layers rather than blocking an honestly labeled candidate ZIP.
-
-Scenario JSON is validated fail-closed. Unknown fields are errors rather than silently ignored intent.
-
-## External tools and capability composition
-
-Runtime skills are capability-neutral and provider-neutral.
-
-Development Intelligence, Conductor, GitHub, IDEs, browsers/computer use, provider APIs, and future specialist systems may materially improve work, but Development OS must remain conceptually usable without any particular one.
-
-Connected systems remain independent:
-
-- Development Intelligence may provide technical evidence/project intelligence.
-- Conductor may provide bounded execution and durable work routing.
-- AI Systems Control is an optional/deferred consumer for future persistent control-plane needs, not a Development OS authority.
-- Development OS owns development reasoning methodology/workflow only.
-
-Do not bind, proxy, copy, or reimplement specialist apps merely to make the plugin look unified. Provider adapters belong in the harness, not runtime methodology.
-
-## Runtime composition
-
-Development OS is distributed as a lightweight plugin that packages only canonical skills. External apps authenticate/connect independently through the host environment.
-
-Development OS is the activation/session kernel for development work. Companion skills preserve cross-cutting Development OS intent/scope ownership rather than competing front doors. Native host rules own actual orchestration, execution and permissions. Where those rules permit, a current project-local specialization can fulfill a companion role without requiring an overlapping global routine.
-
-Activation routing is a compatibility surface. Test metadata-only routing separately from post-activation behavior, and reserve real installed-host acceptance for claims about the host's actual skill selector.
+Connected specialist tools (such as Development Intelligence, Conductor, GitHub, browsers, or MCP servers) remain independent and optional. Do not bind app IDs or embed MCP configurations into this package.
 
 ## Stack discipline
 
 Current accepted repository shape:
 
-- Node.js 22 + TypeScript 5.8.3;
-- npm;
-- node:test;
+- Node.js 22+ and TypeScript 5.8.3;
+- npm and `node:test`;
 - GitHub Actions;
-- no database;
-- no Vercel/web app;
-- no central eval-history store.
+- no database, no web app, no central eval-history store.
 
-Changing this shape is a product/architecture decision, not routine cleanup.
-
-## Verification
+## Verification & releases
 
 Run `npm run verify` for every meaningful change.
 
-Permanent tests should protect harness contracts and durable methodology guarantees, not incidental implementation shape.
-
-Automated model evals are optional review tools, not release gates. The maintainer's hands-on grading is the qualitative acceptance authority; creating a version tag records explicit release sign-off. Do not tag until `npm run verify` passes and the candidate has been reviewed in a real host. `package.json` is the single version authority; plugin manifests and release artifacts must match it.
+- Permanent tests protect real structural, packaging, and schema contracts — never brittle prose-string locks inside `SKILL.md`.
+- `package.json` is the single version authority; `plugin.json`, `.codex-plugin/plugin.json`, `package-lock.json`, and release artifacts must match it.
+- Automated model evals are optional diagnostics. Hands-on review in a real host is the qualitative acceptance authority before tagging a release.

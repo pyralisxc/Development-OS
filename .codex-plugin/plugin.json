@@ -1,15 +1,15 @@
 {
   "name": "development-os",
-  "version": "4.2.0",
-  "description": "Portable development workflow guidance: intent, meaning, perspective, proof, and execution, within native host rules.",
+  "version": "5.0.0",
+  "description": "Lean, portable product-and-engineering brain: session spine, personal counterpart, shape & crystallize, and truth-first lean execution.",
   "author": {
     "name": "Development OS"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Development OS",
-    "shortDescription": "Reason, inspect, build, verify, and govern software work.",
-    "longDescription": "Development OS provides a methodology session kernel and four complementary skills for software and digital-product work. Native hosts own execution, routing and permissions; project-local companions and independently connected tools compose when useful.",
+    "shortDescription": "Shape, crystallize, execute, and personalize AI product work.",
+    "longDescription": "Development OS v5 pairs a lean universal product-and-engineering brain (development-os, shape-and-crystallize, lean-execution) with a private Personal Counterpart (personal-profile). Composes with native host tools, permissions, and connected apps.",
     "developerName": "Development OS",
     "category": "Productivity",
     "capabilities": [
@@ -19,9 +19,9 @@
     "composerIcon": "./assets/composer-icon.svg",
     "logo": "./assets/logo.svg",
     "defaultPrompt": [
-      "Use Development OS to inspect this software project.",
-      "Use Development OS to shape this feature before implementation.",
-      "Use Development OS to audit and improve this codebase."
+      "Get to know me and set up my Personal Counterpart for Development OS.",
+      "Use Development OS to shape and crystallize this feature or workflow before building.",
+      "Use Development OS to audit this project and walk through how it actually feels."
     ]
   }
 }

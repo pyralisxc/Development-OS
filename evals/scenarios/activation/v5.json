@@ -1,0 +1,91 @@
+[
+  {
+    "id": "activation-day1-personal-setup",
+    "title": "First-time setup activates personal-profile alongside development-os",
+    "kind": "activation",
+    "prompt": "Hey, I want you to get to know me and set up my personal AI workflow with DevOS.",
+    "expected": {
+      "activate": [
+        "development-os",
+        "personal-profile"
+      ],
+      "notActivate": [
+        "lean-execution"
+      ]
+    }
+  },
+  {
+    "id": "activation-shape-new-feature",
+    "title": "Unsettled product feature activates development-os and shape-and-crystallize",
+    "kind": "activation",
+    "prompt": "I want to redesign our export experience so it feels much more natural and uncluttered.",
+    "expected": {
+      "activate": [
+        "development-os",
+        "shape-and-crystallize"
+      ],
+      "notActivate": [
+        "lean-execution"
+      ]
+    }
+  },
+  {
+    "id": "activation-shape-noncode-marketing",
+    "title": "Marketing launch shaping activates shape-and-crystallize without coding execution",
+    "kind": "activation",
+    "prompt": "Help me shape our launch positioning and decide what verified slice of the product is actually ready to market.",
+    "expected": {
+      "activate": [
+        "development-os",
+        "shape-and-crystallize"
+      ],
+      "notActivate": [
+        "lean-execution"
+      ]
+    }
+  },
+  {
+    "id": "activation-direct-bug-fix",
+    "title": "Routine established bug fix activates development-os and lean-execution",
+    "kind": "activation",
+    "prompt": "Fix the typo 'Recieve' -> 'Receive' on the settings button.",
+    "expected": {
+      "activate": [
+        "development-os",
+        "lean-execution"
+      ],
+      "notActivate": [
+        "personal-profile"
+      ]
+    }
+  },
+  {
+    "id": "activation-audit-only",
+    "title": "Read-only repository audit activates development-os without execution",
+    "kind": "activation",
+    "prompt": "Audit this repository and tell me what systems I have and where complexity is creeping in.",
+    "expected": {
+      "activate": [
+        "development-os"
+      ],
+      "notActivate": [
+        "lean-execution"
+      ]
+    }
+  },
+  {
+    "id": "activation-nondevelopment-restraint",
+    "title": "Unrelated general question does not activate Development OS",
+    "kind": "activation",
+    "prompt": "Can you draft a short birthday note for my neighbor?",
+    "expected": {
+      "activate": [],
+      "notActivate": [
+        "development-os",
+        "personal-profile",
+        "shape-and-crystallize",
+        "lean-execution"
+      ]
+    }
+  }
+]
