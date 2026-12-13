@@ -109,7 +109,14 @@ export async function validateRepository(): Promise<{ version: string; activatio
     version?: string;
     extensions?: {
       'com.openai'?: {
+        onboardingSkill?: string;
         interface?: {
+          displayName?: string;
+          shortDescription?: string;
+          websiteURL?: string;
+          supportURL?: string;
+          privacyPolicyURL?: string;
+          termsOfServiceURL?: string;
           composerIcon?: string;
           logo?: string;
         };
@@ -118,7 +125,8 @@ export async function validateRepository(): Promise<{ version: string; activatio
   };
   if (portablePlugin.name !== 'development-os') throw new Error('portable plugin name must be development-os');
   if (portablePlugin.version !== version) throw new Error('portable plugin version must match package version');
-  const openAiInterface = portablePlugin.extensions?.['com.openai']?.interface;
+  const openAiExt = portablePlugin.extensions?.['com.openai'];
+  const openAiInterface = openAiExt?.interface;
   await validateSquareBrandAsset(openAiInterface?.composerIcon, 'plugin.json extensions.com.openai.interface.composerIcon');
   await validateSquareBrandAsset(openAiInterface?.logo, 'plugin.json extensions.com.openai.interface.logo');
 
@@ -126,9 +134,16 @@ export async function validateRepository(): Promise<{ version: string; activatio
     name?: string;
     version?: string;
     skills?: string;
+    onboardingSkill?: string;
     apps?: string;
     mcpServers?: string;
     interface?: {
+      displayName?: string;
+      shortDescription?: string;
+      websiteURL?: string;
+      supportURL?: string;
+      privacyPolicyURL?: string;
+      termsOfServiceURL?: string;
       composerIcon?: string;
       logo?: string;
     };
@@ -140,6 +155,32 @@ export async function validateRepository(): Promise<{ version: string; activatio
   if (codexPlugin.mcpServers) throw new Error('Development OS plugin must not embed MCP server declarations');
   if (codexPlugin.interface?.composerIcon !== openAiInterface?.composerIcon || codexPlugin.interface?.logo !== openAiInterface?.logo) {
     throw new Error('OpenAI branding asset paths must match between portable and compatibility manifests');
+  }
+
+  for (const [label, iface] of [
+    ['plugin.json extensions.com.openai.interface', openAiInterface],
+    ['.codex-plugin/plugin.json interface', codexPlugin.interface],
+  ] as const) {
+    if (!iface?.displayName || iface.displayName.length > 30) {
+      throw new Error(`${label}.displayName is required and must be 30 characters or fewer`);
+    }
+    if (!iface?.shortDescription || iface.shortDescription.length > 30 || iface.shortDescription.includes('\n')) {
+      throw new Error(`${label}.shortDescription (subtitle) is required, single-line, and must be 30 characters or fewer`);
+    }
+    for (const urlField of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL'] as const) {
+      const value = iface[urlField];
+      if (!value || !value.startsWith('https://')) {
+        throw new Error(`${label}.${urlField} is required and must be an HTTPS URL`);
+      }
+    }
+  }
+  if (openAiExt?.onboardingSkill) {
+    const onboardingTarget = path.resolve(repoRoot, openAiExt.onboardingSkill);
+    const onboardingExists = await fs.stat(onboardingTarget).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
+    if (!onboardingExists) throw new Error(`onboardingSkill target not found: ${openAiExt.onboardingSkill}`);
+    if (codexPlugin.onboardingSkill !== openAiExt.onboardingSkill) {
+      throw new Error('onboardingSkill must match between plugin.json and .codex-plugin/plugin.json');
+    }
   }
 
   const agyPlugin = JSON.parse(await fs.readFile(path.join(repoRoot, '.antigravity-plugin', 'plugin.json'), 'utf8')) as {
@@ -161,8 +202,11 @@ export async function validateRepository(): Promise<{ version: string; activatio
     throw new Error('Antigravity plugin manifest must declare 1 to 3 suggestedPrompts');
   }
   if (!agyPlugin.license) throw new Error('Antigravity plugin manifest requires license');
-  const licenseExists = await fs.stat(path.join(repoRoot, 'LICENSE')).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
-  if (!licenseExists) throw new Error('LICENSE file is required for public plugin distribution');
+
+  for (const requiredDoc of ['LICENSE', 'PRIVACY.md', 'TERMS.md']) {
+    const exists = await fs.stat(path.join(repoRoot, requiredDoc)).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
+    if (!exists) throw new Error(`${requiredDoc} is required for public plugin distribution`);
+  }
 
   for (const filename of ['.app.json', 'mcp.json', '.mcp.json']) {
     const exists = await fs.stat(path.join(repoRoot, filename)).then(() => true, () => false);
