@@ -96,14 +96,21 @@ export async function validateRepository(): Promise<{ version: string; activatio
   }
 
   const spineBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'development-os', 'SKILL.md'), 'utf8'), 'utf8');
-  if (spineBytes > 5632) {
-    throw new Error(`skills/development-os/SKILL.md must stay <= 5.5 KB for lean progressive disclosure (found ${spineBytes} bytes)`);
+  if (spineBytes > 6144) {
+    throw new Error(`skills/development-os/SKILL.md must stay <= 6.0 KB for lean progressive disclosure (found ${spineBytes} bytes)`);
+  }
+  const leanExecBytes = Buffer.byteLength(await fs.readFile(path.join(skillsRoot, 'lean-execution', 'SKILL.md'), 'utf8'), 'utf8');
+  if (leanExecBytes > 7680) {
+    throw new Error(`skills/lean-execution/SKILL.md must stay <= 7.5 KB for lean build turns (found ${leanExecBytes} bytes)`);
   }
   for (const refFile of ['audit.md', 'handoffs.md', 'multi-agent.md', 'receipts.md']) {
     const refPath = path.join(skillsRoot, 'development-os', 'references', refFile);
     const exists = await fs.stat(refPath).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
     if (!exists) throw new Error(`skills/development-os/references/${refFile} is required`);
   }
+  const testingRefPath = path.join(skillsRoot, 'lean-execution', 'references', 'testing.md');
+  const testingRefExists = await fs.stat(testingRefPath).then((stat: { isFile(): boolean }) => stat.isFile(), () => false);
+  if (!testingRefExists) throw new Error('skills/lean-execution/references/testing.md is required');
 
   const activation = await loadActivationScenarios();
   const development = await loadDevelopmentScenarios();

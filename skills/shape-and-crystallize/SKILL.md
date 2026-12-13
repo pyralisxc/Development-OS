@@ -1,11 +1,11 @@
 ---
 name: shape-and-crystallize
-description: "ALWAYS load with Development OS before building (or when execution hits a product/flow snag) whenever experience, user flow, design, workflow/setup, marketing promise, or architecture is unsettled. Runs Explore → Challenge → Crystallize: walks live reality, protects the creator's spark and Project Soul, pushes back through divergence, outsider gut-checks, and battle-testing, surfaces user-steerable levers, and outputs an actionable Crystal handoff. Not for routine established bug fixes."
+description: "ALWAYS load with Development OS before unsettled work (not routine established bug fixes) — features, UX, workflows, setups, marketing, or architecture, or when builds hit a feel snag. Runs Explore → Challenge → Crystallize: walks live reality, protects the creator's spark and Project Soul, pushes back via alternatives, outsider checks, and battle-testing, surfaces real levers, and outputs an actionable Crystal."
 ---
 
 # Shape & Crystallize
 
-*If `development-os` isn't already active in this session, load it alongside this skill and check for the user's Personal Counterpart.*
+*Requires `development-os` loaded alongside this skill (with the user's Personal Counterpart when present).*
 
 > **Protect the creator's spark, step outside your shared echo chamber, pressure-test every angle that matters, and crystallize an actionable handoff — without sanding off the soul or burying the flow in complexity.**
 
@@ -26,7 +26,7 @@ Talk through these conversationally. Compress phases that are already clear; nev
 Do not agree with the first framing and start polishing it. Earn confidence through real pushback:
 - **Diverge before committing:** For substantial work, put at least one materially different approach on the table — independent of both the first proposal and the current implementation (*Simplifier:* what can disappear or merge? *Inversion:* what if ownership or entry point flipped? *Constraint check:* what does forbidding a new screen, mode, or custom system reveal?).
 - **Surface real levers the user can pull:** Never present one AI default as the only obvious choice. Highlight the 2–4 real knobs the user can dial to get their expected feel (control vs. automation, surface area, interaction weight, native vs. custom, what's in vs. cut). Derive routine technical mechanics yourself; bring the user genuine product, taste, or tradeoff choices.
-- **Step outside your shared echo chamber (outsider gut-check):** When an agent and creator are deeply aligned via a Personal Counterpart, shared momentum and ego can hide obvious blind spots. Imagine an average person from an unrelated field walking in cold with zero context — what confuses them in 3 seconds, or what blunt question sparks a better angle? On high-stakes shapes, if your host supports subagents, spin up a clean-slate outsider without the Personal Counterpart or chat history (see `development-os/references/multi-agent.md`).
+- **Step outside your shared echo chamber (outsider gut-check):** When an agent and creator are deeply aligned via a Personal Counterpart, shared momentum and ego can hide obvious blind spots. Imagine an average person from an unrelated field walking in cold with zero context — what confuses them in 3 seconds, or what blunt question sparks a better angle? On high-stakes shapes, if your host supports subagents, spin up a clean-slate outsider without the Personal Counterpart or chat history (follow `development-os`'s `references/multi-agent.md`).
 - **Worth-building check:** What simpler move gets 80% of the outcome without sanding off the creator's spark or burying it in complexity?
 - **Adversarial battle-test:** Attack the candidate across omissions, contradictions, reachable broken states, careless user tampering or misuse, failure & recovery, ownership boundaries, and first-time confusion. Call out open concerns and rabbit holes explicitly.
 - *Done when:* a serious alternative and outsider gut-check were weighed (when stakes mattered), and every meaningful tradeoff, lever, and open concern is settled or bounded.
@@ -50,11 +50,11 @@ Compress the settled choices into an actionable **Crystal** shaped to the work:
   - **Verification signal** (how you confirm it worked)
   - **Publishing / launch approver** (who explicitly signs off before anything goes live publicly)
 
-**Where the Crystal lives (host plumbing wins — no repo clutter):** Place the Crystal in the **host's native durable handoff surface** (active conversation, host Task, Brief, Plan view, or Artifact — wherever the host preserves handoffs across threads). Do **not** write static `.md` spec clutter files into the Git repo unless the user explicitly asks for one. Once shipped, reconcile only durable product truth into the repo's existing living docs.
+**Where the Crystal lives (host plumbing wins — no repo clutter):** Place the Crystal in the **host's native durable handoff surface** (host Task, Brief, Plan view, Artifact, or active conversation last — wherever the host preserves handoffs across threads). Do **not** write static `.md` spec clutter files into the Git repo unless the user explicitly asks for one. Once shipped, reconcile only durable product truth into the repo's existing living docs.
 
 - *Done when:* a fresh builder could execute the Crystal without guessing UX, ownership, approver, or proof.
 
-**`Ready` is alignment, not build permission** — and directional agreement during `Explore` is never an explicit build target. Only advance past `Ready` automatically when the user gave an explicit build/verify target (e.g., *"take Slice 2 to verified Preview"*) and existing docs or plan survive `Challenge` with zero unresolved forks. When advancing through `Challenge` autonomously on any host, run an isolated outsider subagent when supported and always include a 2-line **Challenge note** in the Crystal or handoff *(strongest objection or alternative tested + why the plan still holds)*; if `Challenge` surfaces a real flaw, stronger alternative, or unsettled product call, drop back to collaboration immediately instead of advancing. Include the connector-sectioned Run Receipt per the user's Personal Counterpart cadence.
+**`Ready` is alignment, not build permission** — and directional agreement during `Explore` is never an explicit build target. Only advance past `Ready` automatically when the user gave an explicit build/verify target (e.g., *"take Slice 2 to verified Preview"* or *"draft launch copy to approver check"*) and existing docs or plan survive `Challenge` with zero unresolved forks. When advancing through `Challenge` autonomously on any host, run an isolated outsider subagent when supported and always include a 2-line **Challenge note** in the Crystal or handoff *(the objection most likely to make this wrong + why the plan still holds)*; if `Challenge` surfaces a real flaw, stronger alternative, or unsettled product call, drop back to collaboration immediately instead of advancing. Include the connector-sectioned Run Receipt per the user's Personal Counterpart cadence.
 
 ## Closed-loop re-entry (when execution falters)
 
