@@ -5,7 +5,7 @@ import { repoRoot, skillsRoot } from '../src/harness/paths.js';
 import { packageVersion } from '../src/version.js';
 
 const output = path.join(repoRoot, 'artifacts', 'release');
-const skills = ['development-os', 'founder-to-feature', 'specialist-reasoning', 'evidence-stewardship', 'lean-repository-execution'];
+const skills = ['development-os', 'personal-profile', 'shape-and-crystallize', 'lean-execution'];
 
 async function zipDirectory(source: string, destination: string, archiveRoot: string): Promise<void> {
   const files: Record<string, Uint8Array> = {};

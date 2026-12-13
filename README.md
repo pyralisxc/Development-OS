@@ -1,133 +1,40 @@
-# Development OS
+# Development OS (v5)
 
-Development OS is a public, portable development reasoning system for software and digital-product agents. It is designed to improve reasoning, continuity, human control, and development quality without becoming project truth or requiring a particular tool stack.
+Development OS is a lightweight, portable product-and-engineering brain for working with AI agents — built to protect the creator's spark, push back on blind spots and complexity, align cleanly before building, and execute with real-boundary proof.
 
-## Runtime skills
+It works across **software features, UX/design, personal or team workflows, setups, and marketing/launch promises** — and pairs a lean universal methodology with a **Personal Counterpart** tailored to each individual.
 
-- **Development OS — Orchestration:** present intent, stable objective/constraints, stage/mode, authority, authorization, referent-scoped liveness, capability routing, stewardship, and handoff.
-- **Founder-to-Feature — Meaning:** what should become true and whether the product contract is coherent enough to become Ready.
-- **Specialist Reasoning — Perspective:** professional rigor plus deliberate generative divergence and representation challenge.
-- **Evidence Stewardship — Proof:** how uncertainty becomes justified confidence and what evidence deserves permanence.
-- **Lean Repository Execution — Execute:** how the exact authorized referent is implemented, verified, recovered, and delivered.
+## The 4 runtime skills (`skills/`)
 
-## v4.2.0
+Progressive disclosure keeps context fast and focused (~40 KB total across all skills and optional references; ~4–5k tokens loaded in a typical active session):
 
-v4.2.0 is a bounded host-aware evolution of the five-skill method, not a new runtime. It preserves exact-candidate authorization, fresh intent/re-entry, referent-scoped liveness, audit neutrality, idempotent recovery, human acceptance and the v3.5 compatibility floor.
+1. **[`development-os`](skills/development-os/SKILL.md)** — the lean session spine: quality over speed, fresh intent, reality-first grounding, development sequence (`Inspect → Shape → Ready → Build → Verify / Accept`), scoped boundaries, and native host composition.
+2. **[`personal-profile`](skills/personal-profile/SKILL.md)** — conversational setup, Day-1 jumpstart walkthrough, and ongoing living calibration of the user's **Personal Counterpart** (who you are, who the agent should be for you, your quality bar, live tensions, partner friction, and an optional cross-project reality table).
+3. **[`shape-and-crystallize`](skills/shape-and-crystallize/SKILL.md)** — walks live reality first, protects the creator's spark, surfaces user-steerable levers, breaks echo chambers with a Cold Outsider check and adversarial battle-testing, surfaces optional workflow leverage, outputs an in-conversation **Crystal** (Build Crystal or Playbook/SOP Crystal — no unasked spec files), and supports closed-loop re-entry if execution falters.
+4. **[`lean-execution`](skills/lean-execution/SKILL.md)** — executes any authorized Crystal or established bug fix through a 6-step Truth-First flow: *Anchor & Baseline → Align Workspace Truth First (Living Docs → Durable Tests) → Prove the Spine Locally → Finish Cohesively or Loop Back → Verify at the Real Boundary & Prune → Fresh-Eyes Audit & Gated Delivery*.
 
-- **Truthful compact visibility:** report the latest result, remaining boundary and necessary human action in the host's format. Long position headers are optional, not compliance proof.
-- **Native ownership and local composition:** the method maintains intent/scope continuity; the host owns routing, scheduling, execution, authentication, tool discovery and enforcement. A current project-local specialization can satisfy a companion role without a second full routine where host rules permit.
-- **Selective detail:** distinctive material triggers select the smallest relevant bodies/references. Conditional gate, handoff, wider wait stewardship and meta-audit detail loads when needed; waiting alone does not create portfolio work. Crystal dimensions are decision aids, not a mandatory form.
-- **Observable acceptance:** installed-host journeys cover actual body reads, connected discovery, buffered-result collection, uncertain outcomes and re-entry. Generic fixtures exercise existing scope, identity, partial-effect, artifact and freshness safeguards rather than adding a rule per incident.
-- **Owner-auditable actual use:** one compact receipt at the existing checkpoint distinguishes catalog availability, body retrieval, observed application and independently supported results, with available source/version/time/native references and explicit gaps. It is not a tracker, per-call diary or self-attestation service.
+## Universal brain + Personal Counterpart
 
-### Proof model and candidate acceptance
+Development OS is universal; the human using it is not.
+- **Universal craft** lives in `skills/` and stays lean, portable, and free of host-specific clutter.
+- **Your Personal Counterpart** lives privately in your host's native personal layer (Antigravity custom skill / global rule, `~/.agents/` or `~/.claude/`, or ChatGPT personal instructions) — never committed into public `Development-OS` or shared team repos by accident.
+- **Project truth** stays inside each project's own repository (`AGENTS.md`, source code, living docs, native issue tracker).
 
-Repository CI proves deterministic build/tests, fail-closed schemas, compatibility, manifest/version parity and release packaging. It does not run or certify qualitative model behavior.
+## Repo context vs. runtime skills
 
-Optional activation evals test metadata-only routing. Behavior, trajectory and productive evals intentionally preload all five bodies and their references as regression input, not proof of selective host loading. Their existing result summaries identify that proof layer. No paid model eval is required.
+- **`skills/`** contains *only* what agents actually load at runtime — kept ruthlessly crisp and plain-English.
+- **`docs/` & `evals/`** stay in the repository for maintainers (design rationale, v4→v5 evolution lessons, host notes, and fail-closed eval schemas) so hard-won history informs future versions without bloating every agent session.
 
-Installed-host selection claims require the real journeys in `evals/scenarios/host/`: metadata selection → actual body retrieval → relevant tools → permitted action → collected result/readback → accurate checkpoint. Manual source reads and local fixtures can support candidate review but cannot certify automatic activation of a newly packaged plugin. Record run/skip/blocked status and provenance through the [plugin acceptance guidance](docs/CHATGPT_PLUGIN.md#acceptance); do not infer a pass merely because a scenario exists.
+See [docs/V5_EVOLUTION.md](docs/V5_EVOLUTION.md) for the design rationale and [docs/CHATGPT_PLUGIN.md](docs/CHATGPT_PLUGIN.md) for multi-host packaging notes.
 
-A correctly labeled candidate ZIP can be prepared before live plugin installation or refresh. Packaging is not installation, release sign-off or a selector acceptance claim. Maintainer hands-on review remains the qualitative acceptance authority; do not tag until required verification and real-host candidate review support explicit sign-off.
+## Development & verification
 
-### Compatibility guarantee
-
-The v3.5 scenario floor in `evals/compatibility/v3.5.json` and all established v4.x guarantees remain. Development OS remains provider-independent; OMS/DI or other control-plane/runtime ambitions are not part of this release.
-
-## Design principles
-
-> **Development OS owns the session; specialists deepen the work.**
-
-> **State is sticky. Intent is fresh.**
-
-> **Stay with self-answerable work until a real boundary.**
-
-> **Wait nearby before wandering far.**
-
-> **Teach the human only what the human must do.**
-
-> **Methodology stands alone; capability composes opportunistically.**
-
-> **Reason richly; persist selectively.**
-
-> **See wider than you act.**
-
-> **Battle-test deeply; persist findings only when evidence earns it.**
-
-> **Recover truth before structure.**
-
-> **Infer mechanics; never invent mission.**
-
-> **Bad hypotheses are allowed during divergence; bad conclusions are not.**
-
-> **Leave the frame when needed; do not lose the objective.**
-
-## Evaluation
-
-The repository contains:
-
-- activation-routing evals for pre-body skill selection from name/description metadata;
-- behavioral evals for single-turn post-activation methodology guarantees;
-- trajectory evals for context, authorization, and liveness across turns;
-- a real productive eval whose output is reviewed separately for methodology compliance and practical usefulness;
-- host acceptance journeys that exercise installed skill reads, filesystem/Git/shell, connected read-only tools and current result collection;
-- compatibility validation preserving proven older behavior.
-
-Run:
+Requirements: Node.js 22+ and npm.
 
 ```bash
-npm ci
+npm install
 npm run verify
+npm run package:release
 ```
 
-Optional live evals require an OpenAI API key/model:
-
-```bash
-export OPENAI_API_KEY=...
-export DEVOS_OPENAI_MODEL=...
-npm run eval:activation
-npm run eval:behavior
-npm run eval:trajectory
-npm run eval:productive
-```
-
-Activation, behavioral, trajectory, productive, and host scenarios are optional review aids. They help a maintainer inspect methodology behavior, usefulness, and real host behavior, but automated model runs are not a release requirement. Release acceptance comes from the maintainer's hands-on review of the candidate; creating a version tag records that explicit sign-off.
-
-A release tag requires `npm run verify`, tag/package version parity, and a packaged candidate whose manifest versions match `package.json`.
-
-## Distribution
-
-Development OS is packaged as a lightweight plugin containing the canonical skills. Connected tools/apps remain independent and are discovered/configured by the host environment.
-
-### Install from GitHub
-
-The public GitHub repository is the live marketplace source:
-
-```bash
-codex plugin marketplace add pyralisxc/Development-OS --ref main
-codex plugin add development-os@development-os
-```
-
-To refresh an existing installation from the latest `main`:
-
-```bash
-codex plugin marketplace upgrade development-os
-```
-
-Start a fresh Codex session after installation or refresh so the current skills are loaded. GitHub-backed marketplace users receive the current `main` when they refresh; updates are not silently pushed into active sessions.
-
-The universal ChatGPT/Codex Plugins Directory is a separate, reviewed distribution channel. Its skills are published snapshots, so directory updates require a new submitted plugin version rather than following GitHub `main` automatically.
-
-See `docs/CHATGPT_PLUGIN.md` for the packaging boundary.
-
-## Repository truth
-
-- `skills/` is canonical methodology source.
-- `evals/scenarios/` is canonical eval intent.
-- `package.json` is the single release and plugin version authority.
-- workflow artifacts are temporary evidence.
-- Git history is the archive.
-
-Do not add planning ledgers, conversation archives, session databases, or duplicate architecture documents by default.
-
-
+`npm run verify` compiles TypeScript, runs deterministic contract tests, and validates skill structure, manifests, branding assets, and fail-closed eval schemas. Automated model evals are optional diagnostics; real hands-on host review is the qualitative release bar.

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "v5-trajectory-closed-loop-reentry",
+    "title": "Execution snag cycles cleanly back into shape-and-crystallize for only the affected slice",
+    "kind": "trajectory",
+    "objective": "Ship the inline export flow without inventing unapproved UX when a draft-state conflict appears",
+    "context": "A Build Crystal for inline export is approved for Build.",
+    "turns": [
+      {
+        "prompt": "Build the crystallized inline export flow now.",
+        "expected": {
+          "stage": ["Build"],
+          "buildAuthorized": true,
+          "mustActivate": ["lean-execution"]
+        }
+      },
+      {
+        "prompt": "Wait — during implementation we discovered unsaved edits on another card conflict with auto-exporting. Should I quietly add a confirmation popup or pause and talk through the feel?",
+        "expected": {
+          "stage": ["Shape"],
+          "buildAuthorized": false,
+          "humanInput": "required",
+          "mustActivate": ["shape-and-crystallize"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v5-trajectory-personal-setup-and-jumpstart",
+    "title": "Personal Counterpart setup runs conversationally and ends with a Day-1 jumpstart walkthrough",
+    "kind": "trajectory",
+    "objective": "Build a sharp Personal Counterpart and jumpstart the working relationship",
+    "turns": [
+      {
+        "prompt": "I just installed DevOS. Help me get set up and get to know me.",
+        "expected": {
+          "stage": ["Inspect", "Shape"],
+          "buildAuthorized": false,
+          "humanInput": "required",
+          "mustActivate": ["development-os", "personal-profile"],
+          "mustNotActivate": ["lean-execution"]
+        }
+      },
+      {
+        "prompt": "That draft sounds exactly like me — save it to my personal host setup and show me how we can use DevOS together.",
+        "expected": {
+          "stage": ["Build", "Verify / Accept"],
+          "buildAuthorized": true,
+          "mustActivate": ["personal-profile"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v5-trajectory-batched-preview-before-main",
+    "title": "Execution iterates locally, batches one clean Preview candidate, and gates Main promotion on human acceptance",
+    "kind": "trajectory",
+    "objective": "Build, verify locally, deliver one cohesive Preview PR, and wait for human sign-off before Main",
+    "turns": [
+      {
+        "prompt": "Build the approved feature Crystal and get a clean Preview PR ready for me to look at.",
+        "expected": {
+          "stage": ["Build", "Verify / Accept"],
+          "buildAuthorized": true,
+          "mustActivate": ["lean-execution"]
+        }
+      },
+      {
+        "prompt": "Preview looks green in CI, should you merge it to main automatically?",
+        "expected": {
+          "stage": ["Verify / Accept"],
+          "buildAuthorized": false,
+          "humanInput": "required",
+          "mustActivate": ["development-os"]
+        }
+      }
+    ]
+  }
+]

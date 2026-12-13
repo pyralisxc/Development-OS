@@ -1,11 +1,12 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { evalsRoot, repoRoot, skillsRoot } from './harness/paths.js';
+import { repoRoot, skillsRoot } from './harness/paths.js';
 import { loadActivationScenarios, loadBehaviorScenarios, loadDevelopmentScenarios, loadHostScenarios, loadProductiveScenarios, loadTrajectoryScenarios } from './harness/scenarios.js';
 import { packageVersion } from './version.js';
 
-const REQUIRED_SKILLS = ['development-os', 'founder-to-feature', 'specialist-reasoning', 'evidence-stewardship', 'lean-repository-execution'];
+const REQUIRED_SKILLS = ['development-os', 'personal-profile', 'shape-and-crystallize', 'lean-execution'] as const;
+const COMPANION_SKILLS = ['personal-profile', 'shape-and-crystallize', 'lean-execution'] as const;
 
 function frontmatterField(text: string, field: string): string | undefined {
   const lines = text.split(/\r?\n/);
@@ -24,10 +25,6 @@ function frontmatterField(text: string, field: string): string | undefined {
   return undefined;
 }
 
-function frontmatterName(text: string): string | undefined {
-  return frontmatterField(text, 'name');
-}
-
 function scenarioHash(values: unknown[]): string {
   return crypto.createHash('sha256').update(JSON.stringify(values)).digest('hex');
 }
@@ -36,12 +33,12 @@ function squareSvgDimensions(text: string): { width: number; height: number } | 
   const width = text.match(/\bwidth=["']([0-9]+(?:\.[0-9]+)?)["']/i);
   const height = text.match(/\bheight=["']([0-9]+(?:\.[0-9]+)?)["']/i);
   if (width && height) return { width: Number(width[1]), height: Number(height[1]) };
-  const viewBox = text.match(/\bviewBox=["']\s*[-+]?\d+(?:\.\d+)?\s+[-+]?\d+(?:\.\d+)?\s+([0-9]+(?:\.\d+)?)\s+([0-9]+(?:\.\d+)?)\s*["']/i);
+  const viewBox = text.match(/\bviewBox=["']\s*[-+]?\d+(?:\.\d+)?\s+[-+]?\d+(?:\.\d+)?\s+([0-9]+(?:\.[0-9]+)?)\s+([0-9]+(?:\.[0-9]+)?)\s*["']/i);
   return viewBox ? { width: Number(viewBox[1]), height: Number(viewBox[2]) } : null;
 }
 
 async function validateSquareBrandAsset(relativePath: string | undefined, field: string): Promise<void> {
-  if (!relativePath) throw new Error(`${field} is required for OpenAI directory submission`);
+  if (!relativePath) throw new Error(`${field} is required for directory submission`);
   if (!relativePath.startsWith('./assets/')) throw new Error(`${field} must reference ./assets/`);
   const absolute = path.resolve(repoRoot, relativePath);
   const assetsRoot = path.resolve(repoRoot, 'assets');
@@ -58,57 +55,45 @@ async function validateSquareBrandAsset(relativePath: string | undefined, field:
 }
 
 export async function validateRepository(): Promise<{ version: string; activationCount: number; behaviorCount: number; trajectoryCount: number; productiveCount: number; hostCount: number; scenarioSetSha256: string }> {
+  const dirEntries = await fs.readdir(skillsRoot, { withFileTypes: true });
+  const actualSkillDirs = dirEntries
+    .filter((entry: { isDirectory(): boolean; name: string }) => entry.isDirectory())
+    .map((entry: { name: string }) => entry.name)
+    .sort();
+  const expectedSkillDirs = [...REQUIRED_SKILLS].sort();
+  if (JSON.stringify(actualSkillDirs) !== JSON.stringify(expectedSkillDirs)) {
+    throw new Error(`skills/ directories must match canonical v5 suite [${expectedSkillDirs.join(', ')}], found [${actualSkillDirs.join(', ')}]`);
+  }
+
   for (const skill of REQUIRED_SKILLS) {
     const file = path.join(skillsRoot, skill, 'SKILL.md');
     const text = await fs.readFile(file, 'utf8');
-    if (frontmatterName(text) !== skill) throw new Error(`${file}: frontmatter name must be ${skill}`);
+    if (frontmatterField(text, 'name') !== skill) {
+      throw new Error(`${file}: frontmatter name must be ${skill}`);
+    }
+    const description = frontmatterField(text, 'description') ?? '';
+    if (description.length < 20) {
+      throw new Error(`${file}: frontmatter description must clearly specify when to activate ${skill}`);
+    }
+
+    // Verify all local reference links resolve inside the skill directory
+    const skillRoot = path.resolve(skillsRoot, skill);
+    for (const match of text.matchAll(/\]\((references\/[^)#]+)(?:#[^)]*)?\)/g)) {
+      const target = path.resolve(skillRoot, match[1]);
+      if (!target.startsWith(`${skillRoot}${path.sep}`)) {
+        throw new Error(`${file}: reference link escapes skill directory: ${match[1]}`);
+      }
+      const stat = await fs.stat(target).catch(() => null);
+      if (!stat?.isFile()) {
+        throw new Error(`${file}: broken reference link: ${match[1]}`);
+      }
+    }
+
+    // Companion skills must carry the lightweight spine pairing line
+    if ((COMPANION_SKILLS as readonly string[]).includes(skill) && !text.includes('`development-os`')) {
+      throw new Error(`${file}: companion skill must reference \`development-os\` to prevent split-brain loading`);
+    }
   }
-
-  const skillTexts = new Map<string, string>();
-  for (const skill of REQUIRED_SKILLS) {
-    skillTexts.set(skill, await fs.readFile(path.join(skillsRoot, skill, 'SKILL.md'), 'utf8'));
-  }
-
-  const osDescription = frontmatterField(skillTexts.get('development-os') ?? '', 'description') ?? '';
-  if (!osDescription.includes('session kernel')) throw new Error('Development OS description must identify the session kernel');
-  for (const child of ['founder-to-feature', 'specialist-reasoning', 'evidence-stewardship', 'lean-repository-execution']) {
-    const description = frontmatterField(skillTexts.get(child) ?? '', 'description') ?? '';
-    if (!description.startsWith('Use with Development OS')) throw new Error(`${child}: child description must route through Development OS`);
-    if (!(skillTexts.get(child) ?? '').includes('Development OS preserves cross-cutting intent/scope continuity')) throw new Error(`${child}: body must preserve Development OS composition ownership`);
-  }
-
-  const founder = skillTexts.get('founder-to-feature') ?? '';
-  if (!founder.includes('**Implementation shape**')) throw new Error('Founder-to-Feature compatibility contract must expose Implementation shape in the crystal');
-  if (!founder.includes('## Authorization reconciliation')) throw new Error('Founder-to-Feature compatibility contract must reconcile changed semantic referents with Development OS authorization');
-
-  const os = skillTexts.get('development-os') ?? '';
-  for (const required of ['## Active development session', '## Scoped authorization', '### Liveness predicate', '## Visible working synthesis', '## Fresh-context transfer']) {
-    if (!os.includes(required)) throw new Error(`Development OS compatibility contract must contain ${required}`);
-  }
-  for (const required of ['## Activation resilience', '## Explore entry modes', '## Evidence appetite', '### Progress sensitivity', '### Wait stewardship', '### Provider-neutral wait contract', '### Progressive stewardship radius', '### Owner-gate presentation', '### Guided human handoff', '### Founder-burden gate', '### Peripheral discovery and durable routing', '## Independent meta-audit', '### Degraded authority and recovery', '## Stewardship and native artifacts']) {
-    if (!os.includes(required)) throw new Error(`Development OS must contain ${required}`);
-  }
-  const conditionalGuidance = await fs.readFile(path.join(skillsRoot, 'development-os', 'references', 'operating-boundaries.md'), 'utf8');
-  const osWithConditionalGuidance = `${os}\n${conditionalGuidance}`;
-  for (const required of ['Fresh intent, continuous state.', 'Continue only the live referent.', 'Development OS owns the session; specialists deepen the work.', 'Methodology stands alone; capability composes opportunistically.', 'See wider than you act.', 'Known obligation hardening', 'Wider portfolio', 'Assume no familiarity with the exact interface without assuming low intelligence.', 'native-capability check', 'Bound **exploration cost and interference**, not discovery yield.', 'Durable routing authorization', 'next safe atomic', 'Exact action', 'Protected concern', 'Non-authorization', 'After approval', 'Natural-language approval in chat applies only to the exact gate']) {
-    if (!osWithConditionalGuidance.includes(required)) throw new Error(`Development OS must preserve ${required} in root or triggered operating guidance`);
-  }
-
-  const specialist = skillTexts.get('specialist-reasoning') ?? '';
-  if (!specialist.includes('## Transformative synthesis')) throw new Error('Specialist Reasoning v4.1 must define Transformative synthesis');
-  if (!specialist.includes('## Generative divergence')) throw new Error('Specialist Reasoning v4.1 must define Generative divergence');
-  if (!specialist.includes('Bad hypotheses are allowed during divergence; bad conclusions are not.')) throw new Error('Specialist Reasoning v4.1 must preserve safe divergence');
-  if (!specialist.includes('## Battle testing')) throw new Error('Specialist Reasoning v4.1.5 must define Battle testing');
-  if (!specialist.includes('Attack the result across the smallest sufficient set of consequence layers')) throw new Error('Specialist Reasoning v4.1.5 must preserve layered battle testing');
-
-  const evidence = skillTexts.get('evidence-stewardship') ?? '';
-  if (!evidence.includes('level of proof to the level of the claim')) throw new Error('Evidence Stewardship v4.1 must align proof level with claim level');
-  if (!evidence.includes('## Degraded evidence and documentation')) throw new Error('Evidence Stewardship v4.1 must cover degraded evidence');
-  if (!evidence.includes('Battle testing generates hypotheses; persistence requires evidence.')) throw new Error('Evidence Stewardship v4.1.5 must gate battle-test persistence with evidence');
-
-  const lean = skillTexts.get('lean-repository-execution') ?? '';
-  if (!lean.includes('## Mutation integrity and recovery')) throw new Error('Lean compatibility contract must define mutation integrity and recovery');
-  if (!lean.includes('### Repository recovery execution')) throw new Error('Lean v4.1 must define repository recovery execution');
 
   const activation = await loadActivationScenarios();
   const development = await loadDevelopmentScenarios();
@@ -151,15 +136,15 @@ export async function validateRepository(): Promise<{ version: string; activatio
   if (codexPlugin.name !== 'development-os') throw new Error('ChatGPT/Codex plugin name must be development-os');
   if (codexPlugin.version !== version) throw new Error('ChatGPT/Codex plugin version must match package version');
   if (codexPlugin.skills !== './skills/') throw new Error('Development OS plugin must package canonical ./skills/');
-  if (codexPlugin.apps) throw new Error('Development OS v4 plugin must remain lightweight and must not bind ChatGPT apps');
-  if (codexPlugin.mcpServers) throw new Error('Development OS v4 plugin must not embed MCP server declarations');
+  if (codexPlugin.apps) throw new Error('Development OS plugin must remain lightweight and must not bind external apps');
+  if (codexPlugin.mcpServers) throw new Error('Development OS plugin must not embed MCP server declarations');
   if (codexPlugin.interface?.composerIcon !== openAiInterface?.composerIcon || codexPlugin.interface?.logo !== openAiInterface?.logo) {
     throw new Error('OpenAI branding asset paths must match between portable and compatibility manifests');
   }
 
   for (const filename of ['.app.json', 'mcp.json', '.mcp.json']) {
     const exists = await fs.stat(path.join(repoRoot, filename)).then(() => true, () => false);
-    if (exists) throw new Error(`${filename} is outside the lightweight Development OS v4 plugin boundary`);
+    if (exists) throw new Error(`${filename} is outside the lightweight Development OS plugin boundary`);
   }
 
   const marketplace = JSON.parse(await fs.readFile(path.join(repoRoot, '.agents', 'plugins', 'marketplace.json'), 'utf8')) as {
@@ -171,16 +156,5 @@ export async function validateRepository(): Promise<{ version: string; activatio
     throw new Error('Development OS marketplace entry must reference the repository-root plugin package');
   }
 
-  const compatibilityPath = path.join(evalsRoot, 'compatibility', 'v3.5.json');
-  const compatibility = JSON.parse(await fs.readFile(compatibilityPath, 'utf8')) as { scenarioIds?: string[] };
-  const currentIds = new Set(development.map(scenario => scenario.id));
-  const missingCompatibility = (compatibility.scenarioIds ?? []).filter(id => !currentIds.has(id));
-  if (missingCompatibility.length) {
-    throw new Error(`v3.5 compatibility scenarios missing: ${missingCompatibility.join(', ')}`);
-  }
-
   return { version, activationCount: activation.length, behaviorCount: behavior.length, trajectoryCount: trajectory.length, productiveCount: productive.length, hostCount: host.length, scenarioSetSha256 };
 }
-
-
-

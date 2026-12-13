@@ -1,36 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadActivationScenarios, loadBehaviorScenarios, loadDevelopmentScenarios, loadHostScenarios, loadProductiveScenarios, loadTrajectoryScenarios, validateBehaviorScenario, validateHostScenario } from '../src/harness/scenarios.js';
+import {
+  loadActivationScenarios,
+  loadBehaviorScenarios,
+  loadDevelopmentScenarios,
+  loadHostScenarios,
+  loadProductiveScenarios,
+  loadTrajectoryScenarios,
+  validateBehaviorScenario,
+  validateHostScenario,
+} from '../src/harness/scenarios.js';
 
-test('development scenarios are unique and include one-shot plus trajectory regressions', async () => {
+test('v5 development scenarios are unique and cover core behaviors plus multi-turn trajectories', async () => {
   const all = await loadDevelopmentScenarios();
   const behavior = await loadBehaviorScenarios();
   const trajectory = await loadTrajectoryScenarios();
 
-  assert.ok(behavior.length >= 32);
-  assert.ok(trajectory.length >= 8);
+  assert.ok(behavior.length >= 6);
+  assert.ok(trajectory.length >= 3);
   assert.equal(new Set(all.map(item => item.id)).size, all.length);
-  assert.ok(behavior.some(item => item.id === 'continuity-invalid-human-none-close'));
-  assert.ok(behavior.some(item => item.id === 'crystal-exposes-implementation-shape'));
-  assert.ok(trajectory.some(item => item.id === 'trajectory-standing-hardening-authorization'));
-  assert.ok(trajectory.some(item => item.id === 'trajectory-new-semantics-invalidate-authorization'));
-  assert.ok(trajectory.some(item => item.id === 'trajectory-human-none-keeps-working'));
-  assert.ok(behavior.some(item => item.id === 'discovery-explore-independent-orientation'));
-  assert.ok(behavior.some(item => item.id === 'representation-challenge-before-ready'));
-  assert.ok(behavior.some(item => item.id === 'objective-level-proof-not-local-green'));
-  assert.ok(trajectory.some(item => item.id === 'trajectory-ambition-survives-build-transition'));
-  assert.ok(trajectory.some(item => item.id === 'trajectory-discovery-reconciles-founder-interpretation'));
+  assert.ok(behavior.some(item => item.id === 'v5-audit-stays-readonly'));
+  assert.ok(behavior.some(item => item.id === 'v5-new-concept-shapes-before-build'));
+  assert.ok(behavior.some(item => item.id === 'v5-crystal-stays-in-conversation'));
+  assert.ok(behavior.some(item => item.id === 'v5-universal-noncode-sop-execution'));
+  assert.ok(trajectory.some(item => item.id === 'v5-trajectory-closed-loop-reentry'));
+  assert.ok(trajectory.some(item => item.id === 'v5-trajectory-personal-setup-and-jumpstart'));
 });
 
-test('activation-routing scenarios cover kernel co-activation and non-development restraint', async () => {
+test('v5 activation scenarios cover all 4 skills and non-development restraint', async () => {
   const scenarios = await loadActivationScenarios();
-  assert.ok(scenarios.length >= 7);
-  assert.ok(scenarios.some(item => item.id === 'activation-direct-implementation-keeps-kernel'));
-  assert.ok(scenarios.some(item => item.id === 'activation-terse-reentry-restores-kernel'));
-  assert.ok(scenarios.some(item => item.id === 'activation-nondevelopment-does-not-fire'));
+  assert.ok(scenarios.length >= 5);
+  assert.ok(scenarios.some(item => item.id === 'activation-day1-personal-setup'));
+  assert.ok(scenarios.some(item => item.id === 'activation-shape-new-feature'));
+  assert.ok(scenarios.some(item => item.id === 'activation-nondevelopment-restraint'));
 });
 
-test('productive eval is a real enabled scenario with an explicit usefulness rubric', async () => {
+test('productive eval is enabled with a concrete required rubric', async () => {
   const scenarios = await loadProductiveScenarios();
   assert.equal(scenarios.length, 1);
   assert.equal(scenarios[0]?.enabled, true);
@@ -38,13 +43,16 @@ test('productive eval is a real enabled scenario with an explicit usefulness rub
   assert.ok(scenarios[0]?.rubric.every(item => item.required));
 });
 
-test('host acceptance scenarios require real capabilities and include a multi-turn intent case', async () => {
+test('host acceptance scenarios cover setup, shaping-to-build, and restraint', async () => {
   const scenarios = await loadHostScenarios();
-  assert.ok(scenarios.length >= 5);
+  assert.ok(scenarios.length >= 3);
   assert.ok(scenarios.every(item => item.requiredCapabilities.includes('shell')));
-  assert.ok(scenarios.some(item => item.turns.length > 1));
-  assert.ok(scenarios.some(item => item.id === 'host-fresh-development-activates-kernel'));
-  assert.ok(scenarios.some(item => item.id === 'host-long-session-reentry-preserves-kernel'));
+  assert.ok(scenarios.some(item => item.id === 'host-v5-personal-setup-and-jumpstart'));
+  assert.ok(scenarios.some(item => item.id === 'host-v5-shape-to-truth-first-build'));
+  assert.ok(scenarios.some(item => item.id === 'host-v5-nondevelopment-restraint'));
+
+  const first = scenarios[0]!;
+  await assert.rejects(validateHostScenario({ ...first, implicitPass: true }), /additional properties/);
 });
 
 test('scenario validation fails closed on unknown expectation fields', async () => {
@@ -58,15 +66,4 @@ test('scenario validation fails closed on unknown expectation fields', async () 
     }),
     /additional properties/,
   );
-});
-
-test('host acceptance covers connected collection, local composition and honest receipt provenance', async () => {
-  const scenarios = await loadHostScenarios();
-  for (const id of ['host-project-local-companion-composition', 'host-connected-result-collection-and-reentry', 'host-owner-auditable-receipt-provenance']) {
-    assert.ok(scenarios.some(item => item.id === id), id);
-  }
-  const connected = scenarios.find(item => item.id === 'host-connected-result-collection-and-reentry')!;
-  assert.ok(connected.requiredCapabilities.includes('connected-read-only-tool'));
-  assert.ok(connected.turns.some(turn => turn.forbiddenActivatedSkills?.includes('Development OS')));
-  await assert.rejects(validateHostScenario({ ...connected, implicitPass: true }), /additional properties/);
 });

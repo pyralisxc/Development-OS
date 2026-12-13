@@ -4,10 +4,9 @@ import { skillsRoot } from './paths.js';
 
 const CORE_SKILLS = [
   'development-os',
-  'founder-to-feature',
-  'specialist-reasoning',
-  'evidence-stewardship',
-  'lean-repository-execution',
+  'personal-profile',
+  'shape-and-crystallize',
+  'lean-execution',
 ] as const;
 
 function frontmatterValue(text: string, field: string): string | undefined {
