@@ -19,10 +19,7 @@ function loadAnchorText() {
   try {
     return readFileSync(spinePath, 'utf8').trim();
   } catch {
-    return [
-      'Development OS is active. For product, design, workflow, marketing, or engineering work, load `development-os` first (`personal-profile` for profile setup/reset, `shape-and-crystallize` before building unsettled work, `lean-execution` when executing authorized changes).',
-      'Honor the user\'s Personal Counterpart Run Receipt cadence (default: meaningful checkpoints/completions) with DevOS on top, followed by tools and skills grouped by connector, and Verified vs. Gaps.',
-    ].join('\n');
+    return 'Development OS is active. Load `development-os` first for product, design, workflow, marketing, or engineering work.';
   }
 }
 

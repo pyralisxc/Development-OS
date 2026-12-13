@@ -8,18 +8,18 @@ It works across **software features, UX/design, personal or team workflows, setu
 
 Progressive disclosure keeps context fast and focused (~40 KB total across all skills and optional references; ~4–5k tokens loaded in a typical active session):
 
-1. **[`development-os`](skills/development-os/SKILL.md)** — the lean session spine: quality over speed, fresh intent, reality-first grounding, development sequence (`Inspect → Shape → Ready → Build → Verify / Accept`), standing authority & semantic invalidation, structured guided human handoffs, Founder Rescue awareness, and connector-sectioned **Run Receipts**.
-2. **[`personal-profile`](skills/personal-profile/SKILL.md)** — conversational setup, fresh **Reset / Relearn** flow, live `shape-and-crystallize` showcase & second verification on your profile, required **Run Receipt cadence** alignment, Day-1 jumpstart walkthrough, and ongoing living calibration.
-3. **[`shape-and-crystallize`](skills/shape-and-crystallize/SKILL.md)** — walks live reality first, protects the creator's spark, surfaces user-steerable levers, breaks echo chambers with a Cold Outsider check and adversarial battle-testing, surfaces optional workflow leverage, outputs an in-conversation **Crystal** (Build Crystal or Playbook/SOP Crystal — no unasked spec files), and supports closed-loop re-entry if execution falters.
-4. **[`lean-execution`](skills/lean-execution/SKILL.md)** — executes any authorized Crystal or established bug fix through a 6-step Truth-First flow: *Anchor & Baseline (with native-capability check) → Align Workspace Truth First (Living Docs → Durable Tests) → Prove the Spine Locally → Finish Cohesively or Loop Back → Verify at the Real Boundary & Prune → Fresh-Eyes Audit, Mutation Integrity (read-before-replay) & Gated Delivery*.
+1. **[`development-os`](skills/development-os/SKILL.md)** — the lean session spine: quality over speed, fresh intent, reality-first grounding, development sequence (`Inspect → Shape → Ready → Build → Verify / Accept`), authorization boundaries, guided human handoffs, and connector-sectioned Run Receipts.
+2. **[`personal-profile`](skills/personal-profile/SKILL.md)** — conversational setup, fresh Reset / Relearn flow, opt-in genuine `shape-and-crystallize` showcase & second verification on your profile, Run Receipt cadence alignment, Day-1 jumpstart walkthrough, and living calibration.
+3. **[`shape-and-crystallize`](skills/shape-and-crystallize/SKILL.md)** — walks live reality first, protects the creator's spark and Project Soul, surfaces user-steerable levers, runs an outsider gut-check and adversarial battle-test, outputs an in-conversation Crystal (Build Crystal or Playbook/SOP Crystal), and supports closed-loop re-entry if execution falters.
+4. **[`lean-execution`](skills/lean-execution/SKILL.md)** — executes any authorized Crystal or bug fix through a 6-step Truth-First flow: Anchor & Baseline (native-first check) → Align Workspace Truth First (living docs & durable behavior/regression tests) → Prove the Spine Locally → Finish Cohesively or Loop Back → Verify at the Real Boundary & Prune → Clean-Context Independent Review, Mutation Integrity & Gated Delivery.
 
 ## Deterministic activation & Run Receipts
 
-Purely passive skills can be skipped on routine turns. Development OS v5.1 pairs progressive-disclosure skills with lightweight always-on anchoring and transparent receipts:
+Development OS v5.1 pairs progressive-disclosure skills with lightweight always-on routing and transparent receipts (with `skills/development-os/SKILL.md` as the single source of truth):
 
-- **Always-on spine ([`rules/AGENTS.md`](rules/AGENTS.md)):** ~18 lines auto-loaded by Antigravity plugins and reusable in Claude Code / Codex global rules.
-- **Session-start hooks ([`hooks.json`](hooks.json), [`hooks/hooks.json`](hooks/hooks.json), [`hooks/session-start.mjs`](hooks/session-start.mjs)):** re-anchor Development OS automatically on session start and after compaction in both **Antigravity** and **Claude Code**.
-- **Connector-sectioned Run Receipts:** governed by your Personal Counterpart cadence (*checkpoints & completions* by default, *every working turn* while actively tuning tools/workflows, or *only when asked*). Always puts **DevOS** on top (only skill bodies actually read + stage + Profile/Project Soul status), then tools & skills grouped by connector with errors/gaps called out inline, ending with **Verified vs. Gaps**.
+- **Always-on router ([`rules/AGENTS.md`](rules/AGENTS.md)):** ~8-line router auto-loaded by Antigravity plugins and reusable in Claude Code / Codex global rules.
+- **Session-start hooks ([`hooks.json`](hooks.json), [`hooks/hooks.json`](hooks/hooks.json), [`hooks/session-start.mjs`](hooks/session-start.mjs)):** re-anchor Development OS automatically on session start and after compaction in both Antigravity and Claude Code.
+- **Connector-sectioned Run Receipts:** defined in [`skills/development-os/SKILL.md`](skills/development-os/SKILL.md) and governed by your Personal Counterpart cadence (*checkpoints & completions* default, *every working turn*, or *only when asked*).
 
 ## Universal brain + Personal Counterpart
 
@@ -46,7 +46,7 @@ Development OS v5.1 is packaged as a lightweight, toggleable multi-host plugin (
   ```
 - **Claude / Claude Code:**
   - Upload `development-os-plugin-v<version>.zip` in Claude Plugins (syncs skills and hooks into Claude Code / Cowork), or install directly from `https://github.com/pyralisxc/Development-OS`.
-  - After upgrading, say *"Reset and relearn my Personal Counterpart for Development OS"* to run the fresh v5.1 conversational setup, Run Receipt cadence alignment, and live `shape-and-crystallize` profile verification.
+  - After upgrading, say *"Reset and relearn my Personal Counterpart for Development OS"* to run the fresh v5.1 conversational setup, Run Receipt cadence alignment, and opt-in `shape-and-crystallize` profile showcase.
 - **Google Antigravity (Desktop / Web / CLI):**
   - **Marketplace / Customizations UI:** Open **Customizations → Plugins** (or install from `https://github.com/pyralisxc/Development-OS`).
   - **Antigravity CLI:**
@@ -86,7 +86,7 @@ Start a conversation and say:
 - **`skills/`** contains *only* what agents actually load at runtime — kept ruthlessly crisp and plain-English.
 - **`docs/` & `evals/`** stay in the repository for maintainers (design rationale, v4→v5 evolution lessons, host notes, and fail-closed eval schemas) so hard-won history informs future versions without bloating every agent session.
 
-See [docs/V5_EVOLUTION.md](docs/V5_EVOLUTION.md) for the design rationale and [docs/CHATGPT_PLUGIN.md](docs/CHATGPT_PLUGIN.md) for multi-host packaging notes.
+See [V5_EVOLUTION.md](https://github.com/pyralisxc/Development-OS/blob/main/docs/V5_EVOLUTION.md) for the design rationale and [docs/CHATGPT_PLUGIN.md](docs/CHATGPT_PLUGIN.md) for multi-host packaging notes.
 
 ## Development & verification
 
