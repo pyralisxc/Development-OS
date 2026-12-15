@@ -1,5 +1,8 @@
 # Consequential Gates & Guided Human Handoffs
 
+> **Natural consequence:** Skipping an explicit approval gate or trusting "done" without checking live state turns one small misunderstanding into a public mistake; clear stops and real-boundary readback let reality confirm the move before anyone builds on top of it.
+> *"You will never fully convince someone that he is wrong; only reality can."* — Nassim Nicholas Taleb, *Skin in the Game* (2018)
+
 Load this before presenting a consequential approval gate or asking the user to perform an external action (dashboards, billing, OAuth, DNS, console clicks, manual publishes). Both are **True Stop Points** — never bypass or auto-advance past them even during an autonomous-to-target run.
 
 ## Consequential approval gates

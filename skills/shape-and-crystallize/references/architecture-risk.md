@@ -1,5 +1,8 @@
 # Architecture, Risk & Battle-Testing Lens
 
+> **Natural consequence:** Arguing over vague probabilities hides asymmetric disasters until users pay the price; naming who gets hurt when a boundary fails — and testing against reality early — stops irreversible damage before it ships.
+> *"Focus on the consequences and not on the probability."* — Nassim Nicholas Taleb, *Skin in the Game* (2018)
+
 Load for substantial, high-consequence, or cross-system changes (auth, privacy, billing, destructive data, migrations, public APIs, or complex state).
 
 ## Ownership & durability
