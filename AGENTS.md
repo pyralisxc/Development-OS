@@ -13,10 +13,10 @@ Goby is a lean, host-neutral reasoning and workflow suite. It is **not** a runti
 
 The four runtime skills are cleanly separated:
 
-1. **`goby`** — session spine (`<= 6.0 KB`), 4 stages (`Inspect → Shape → Build → Verify`), 3-line Project Soul, host/plugin composition, authorization & live-readback boundaries, invisible-decline rule, and moment-triggered playbooks.
-2. **`personal-counterpart`** — conversational setup, Reset/Relearn, opt-in `shape-and-crystallize` showcase, 4 personal workflow knobs, Learning the Ropes, and first-project soul bridge.
-3. **`shape-and-crystallize`** — `Explore → Challenge → Crystallize`, creator's spark, user-steerable levers, divergence, clean-slate outsider check, battle-testing, native-surface Crystal handoff, and closed-loop re-entry.
-4. **`build-and-verify`** — universal 6-step Truth-First execution (`<= 7.5 KB`): Anchor (native-first) → Align Docs/Tests → Prove Spine Locally → Finish or Loop Back (durable 1-sentence bug-cause trail) → Real-Boundary Verify & Prune → Clean-Context Independent Review, Mutation Integrity & Gated Delivery.
+1. **`goby`** — session spine (`<= 6.0 KB`), baseline Watchman posture, 4 stages (`Inspect → Shape → Build → Verify`), zoomed-out Arena Index vs. zoomed-in 3-line Project Soul, host/plugin composition, authorization & live-readback boundaries, invisible-decline rule, and moment-triggered playbooks (Phase-1 access audits, handoffs, Watchman/Pistol Shrimp two-lane relays, Radio Checks & voice-safe Flipbook buddy).
+2. **`personal-counterpart`** — fresh or history-bootstrap setup (kept loaded during setup), full-replacement Reset/Relearn, profile & broad-context compaction, Required operating contract vs. Flexible personal-voice sections, 4 exact workflow knobs, Flipbook buddy, optional flat Arena Index, Learning the Ropes, and first-project human-value Soul bridge.
+3. **`shape-and-crystallize`** — `Explore → Challenge → Crystallize`, arena-locked Project Soul flair, creator's spark, user-steerable levers, divergence, zero-history outsider check, battle-testing, Crystal revision sync on native handoff surfaces, and closed-loop re-entry.
+4. **`build-and-verify`** — Watchman grind-mode 6-step Truth-First execution (`<= 7.5 KB`): Anchor (native-first) → Align Docs/Tests → Prove Spine Locally → Finish or Loop Back (durable 1-sentence bug-cause trail) → Real-Boundary Verify via live channels & Prune → Zero-History Independent Review, Mutation Integrity & Gated Delivery.
 
 Keep details in the one skill that owns them. Prefer subtraction and clarity over adding doctrine or skills.
 

@@ -1,5 +1,8 @@
 # Experience & UX Lens
 
+> **Natural consequence:** If a real person has to guess what a screen means or what broke, no amount of clever internals saves the experience; when the interface itself makes every state and mistake obvious and easy to recover from, users stay in flow without needing a manual.
+> *"The environment itself will teach the child, if every error he makes is manifest to him, without the intervention of a parent or teacher, who should remain a quiet observer of all that happens."* — Maria Montessori, *The Absorbent Mind*
+
 Load when UI feel, workflow clarity, copy, onboarding, or accessibility can materially change the outcome.
 
 ## Questions that sharpen the experience
