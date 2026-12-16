@@ -72,7 +72,7 @@ Goby (`pyralis-goby`, v6) ships as a single multi-host plugin (`.antigravity-plu
   npx skills add pyralisxc/goby
   ```
 - **Claude / Claude Code:**
-  - Upload `pyralis-goby-plugin-v<version>.zip` in Claude Plugins (syncs skills and hooks into Claude Code / Cowork), or install directly from `https://github.com/pyralisxc/goby`.
+  - Upload `pyralis-goby-plugin-v<version>.zip` in Claude Plugins (syncs skills and hooks into Claude Code / Cowork), install directly from `https://github.com/pyralisxc/goby`, or submit the hook-free community subfolder **`claude-directory/`** in the [Claude Plugin Directory](https://claude.ai/directory/manage).
 - **Google Antigravity (Desktop / Web / CLI):**
   - Open **Customizations → Plugins** (or install from `https://github.com/pyralisxc/goby`), or run:
     ```bash

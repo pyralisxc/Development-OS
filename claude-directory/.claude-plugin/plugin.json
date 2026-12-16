@@ -1,0 +1,20 @@
+{
+  "name": "pyralis-goby",
+  "version": "6.1.1",
+  "description": "Goby by Pyralis: a sharp-eyed AI partner with a private Personal Counterpart, feel-protecting shaping, truth-first build and verify, and connector-sectioned run receipts.",
+  "author": {
+    "name": "Pyralis Holdings",
+    "url": "https://pyralisholdings.dev"
+  },
+  "homepage": "https://goby.pyralisholdings.dev",
+  "repository": "https://github.com/pyralisxc/goby",
+  "license": "MIT",
+  "keywords": [
+    "goby",
+    "pyralis",
+    "personal-counterpart",
+    "product-shaping",
+    "build-and-verify",
+    "ai-workflow"
+  ]
+}

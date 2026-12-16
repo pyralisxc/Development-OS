@@ -22,6 +22,9 @@ test('package version is the single release and plugin version authority', async
   const claude = JSON.parse(await fs.readFile(path.join(repoRoot, '.claude-plugin', 'plugin.json'), 'utf8')) as {
     version: string;
   };
+  const claudeDir = JSON.parse(await fs.readFile(path.join(repoRoot, 'claude-directory', '.claude-plugin', 'plugin.json'), 'utf8')) as {
+    version: string;
+  };
   const lockfile = JSON.parse(await fs.readFile(path.join(repoRoot, 'package-lock.json'), 'utf8')) as {
     version?: string;
     packages?: Record<string, { version?: string }>;
@@ -33,6 +36,7 @@ test('package version is the single release and plugin version authority', async
   assert.equal(codex.version, version);
   assert.equal(agy.version, version);
   assert.equal(claude.version, version);
+  assert.equal(claudeDir.version, version);
   assert.equal(agy.logo, 'assets/logo.svg');
   assert.equal(lockfile.version, version);
   assert.equal(lockfile.packages?.['']?.version, version);
