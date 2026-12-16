@@ -1,12 +1,12 @@
 {
   "name": "pyralis-goby",
-  "version": "6.1.0",
+  "version": "6.1.1",
   "description": "Goby by Pyralis: a sharp-eyed AI partner with a private Personal Counterpart, feel-protecting shaping, truth-first build and verify, connector-sectioned run receipts, and session-start hooks.",
   "author": {
-    "name": "Cameron Locke",
-    "url": "https://github.com/pyralisxc/goby"
+    "name": "Pyralis Holdings",
+    "url": "https://pyralisholdings.dev"
   },
-  "homepage": "https://github.com/pyralisxc/goby",
+  "homepage": "https://goby.pyralisholdings.dev",
   "repository": "https://github.com/pyralisxc/goby",
   "license": "MIT",
   "keywords": [

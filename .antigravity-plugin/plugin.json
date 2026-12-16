@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "pyralis-goby",
   "displayName": "Goby by Pyralis",
-  "version": "6.1.0",
+  "version": "6.1.1",
   "description": "Goby by Pyralis: a sharp-eyed AI partner that adapts to how you work (Personal Counterpart), challenges blind spots before you build, and proves changes at the real boundary.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
@@ -11,10 +11,10 @@
     "Use Goby to audit this project and walk through how it actually feels."
   ],
   "author": {
-    "name": "Cameron Locke",
-    "url": "https://github.com/pyralisxc/goby"
+    "name": "Pyralis Holdings",
+    "url": "https://pyralisholdings.dev"
   },
-  "homepage": "https://github.com/pyralisxc/goby",
+  "homepage": "https://goby.pyralisholdings.dev",
   "repository": "https://github.com/pyralisxc/goby",
   "license": "MIT",
   "keywords": [

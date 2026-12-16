@@ -1,10 +1,10 @@
 {
   "name": "pyralis-goby",
-  "version": "6.1.0",
+  "version": "6.1.1",
   "description": "Goby by Pyralis: a sharp-eyed AI partner that adapts to how you work (Personal Counterpart), challenges blind spots before you build, and proves changes at the real boundary.",
   "author": {
-    "name": "Cameron Locke",
-    "url": "https://github.com/pyralisxc/goby"
+    "name": "Pyralis Holdings",
+    "url": "https://pyralisholdings.dev"
   },
   "skills": "./skills/",
   "onboardingSkill": "./skills/personal-counterpart/SKILL.md",
@@ -12,15 +12,15 @@
     "displayName": "Goby by Pyralis",
     "shortDescription": "Shape, challenge & verify work",
     "longDescription": "Goby by Pyralis pairs a private Personal Counterpart (partner role + 4 workflow knobs) with a lean 4-skill workflow (goby, personal-counterpart, shape-and-crystallize, build-and-verify) that challenges blind spots before building and proves changes at the real boundary across code, UX, workflows, and marketing.",
-    "developerName": "Cameron Locke",
+    "developerName": "Pyralis Holdings",
     "category": "Productivity",
     "capabilities": [
       "Read"
     ],
-    "websiteURL": "https://github.com/pyralisxc/goby",
-    "supportURL": "https://github.com/pyralisxc/goby/issues",
-    "privacyPolicyURL": "https://github.com/pyralisxc/goby/blob/main/PRIVACY.md",
-    "termsOfServiceURL": "https://github.com/pyralisxc/goby/blob/main/TERMS.md",
+    "websiteURL": "https://goby.pyralisholdings.dev",
+    "supportURL": "https://goby.pyralisholdings.dev/support",
+    "privacyPolicyURL": "https://goby.pyralisholdings.dev/privacy",
+    "termsOfServiceURL": "https://goby.pyralisholdings.dev/terms",
     "brandColor": "#0F172A",
     "composerIcon": "./assets/composer-icon.svg",
     "logo": "./assets/logo.svg",

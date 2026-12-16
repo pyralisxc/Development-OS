@@ -6,7 +6,11 @@
 
 <p align="center">
   <strong>Shape, challenge &amp; verify work.</strong><br/>
-  A sharp-eyed AI workflow partner that learns how <em>you</em> work, challenges blind spots before you build, and proves changes at the real boundary — across software, UX, workflows, and marketing.
+  A sharp-eyed AI workflow partner that learns how <em>you</em> work, challenges blind spots before you build, and proves changes at the real boundary — across software, UX, workflows, and marketing.<br/><br/>
+  <a href="https://goby.pyralisholdings.dev">Website</a> ·
+  <a href="https://goby.pyralisholdings.dev/specs">Specs &amp; Proof</a> ·
+  <a href="https://goby.pyralisholdings.dev/support">Support</a> ·
+  <a href="https://pyralisholdings.dev">Pyralis Holdings</a>
 </p>
 
 ---
@@ -30,13 +34,13 @@ Progressive disclosure keeps everyday sessions light (~0.65k tokens always-on; ~
 
 | Workflow plugin | Always-on load | Typical feature build (main thread) |
 |---|---:|---:|
-| **Goby by Pyralis (`v6.1.0`)** | **~0.65k tokens** | **~7.0k tokens** |
+| **Goby by Pyralis (`v6.1.1`)** | **~0.66k tokens** | **~7.0k tokens** |
 | Compound Engineering (light Direct path / full plan) | ~2.9k tokens | ~10k / ~75k tokens |
 | Superpowers | ~1.5k tokens | ~21k tokens |
 | Addy Osmani Agent Skills | ~2.9k tokens | ~22k tokens |
 | GSD (default mode) | ~12k tokens | ~55k tokens |
 
-*Goby `v6.1.0` measured Dec 15, 2026 (`2,623 B` always-on; `27,814 B` across router + 4 descriptions + `goby` + `shape-and-crystallize` + `build-and-verify` at ~4 bytes/token); rival baselines measured Dec 13, 2026 from each public repository's main-conversation files for an idea → plan → build → review → finish run (excluding isolated subagent prompts): roughly **1.4× lighter** than Compound Engineering's light path, **3×–8× lighter** than Superpowers, Agent Skills, and GSD, and over **10× lighter** than Compound Engineering's full planning path.*
+*Goby `v6.1.1` measured Dec 15, 2026 (`2,623 B` always-on; `27,814 B` across router + 4 descriptions + `goby` + `shape-and-crystallize` + `build-and-verify` at ~4 bytes/token; runtime skill bytes unchanged from `v6.1.0`); rival baselines measured Dec 13, 2026 from each public repository's main-conversation files for an idea → plan → build → review → finish run (excluding isolated subagent prompts): roughly **1.4× lighter** than Compound Engineering's light path, **3×–8× lighter** than Superpowers, Agent Skills, and GSD, and over **10× lighter** than Compound Engineering's full planning path.*
 
 ## The 4 runtime skills (`skills/`)
 
@@ -79,10 +83,10 @@ Goby (`pyralis-goby`, v6) ships as a single multi-host plugin (`.antigravity-plu
   - Register `pyralisxc/goby` (`main`) via `.agents/plugins/marketplace.json`, or upload `pyralis-goby-openai-directory-v<version>.zip` in OpenAI's Plugin Directory.
 
 ### Upgrading
-- **From Goby `v6.0.0` to `v6.1.0`:** Non-breaking drop-in update — all 4 skill slugs stay identical (`goby`, `personal-counterpart`, `shape-and-crystallize`, `build-and-verify`). Update the plugin/skills; your existing Personal Counterpart continues working seamlessly and can optionally be compacted or updated with an Arena Index / Flipbook buddy preference anytime.
+- **From Goby `v6.0.0` / `v6.1.0` to `v6.1.1`:** Non-breaking drop-in update — all 4 skill slugs stay identical (`goby`, `personal-counterpart`, `shape-and-crystallize`, `build-and-verify`). `v6.1.1` points plugin manifests to the live `pyralisholdings.dev` and `goby.pyralisholdings.dev` websites, support, privacy, and terms URLs.
 - **From Development OS v5 (`development-os`):** `v6.x` is a breaking rebrand from `development-os` to `pyralis-goby`:
   1. Uninstall the older `development-os` plugin (and remove any standalone copies of all 4 older skills: `development-os`, `personal-profile`, `shape-and-crystallize`, `lean-execution`) so hooks and skills don't duplicate.
-  2. Install `pyralis-goby` `v6.1.0`.
+  2. Install `pyralis-goby` `v6.1.1`.
   3. In your first chat, say *"Update my Personal Counterpart for Goby"* (or *"Reset and relearn my Personal Counterpart for Goby"*) to migrate your saved activation anchor automatically.
 
 ### First step after installing
